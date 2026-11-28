@@ -1,0 +1,16 @@
+{
+  "eval_name": "plan-new-wavetable-synth",
+  "prompt": "I want to write my own firmware for my SMK-37 Elite: a simple 4-voice wavetable synth. The 16 pads pick the wavetable, the 4 faders are attack/decay/sustain/release, the mod wheel scans through the wavetable. I'm on Windows 11 and have never built firmware for this thing. Don't write the firmware yet - give me a concrete plan in plan.md: which existing codebase I should start from and why, how to set up the build environment, the exact build command that produces the package for my Elite, what I have to rename/change so it's my own firmware, where in flash I can store my presets and what I must never touch, and how I get it onto the keyboard safely.",
+  "assertions": [
+    "plan.md recommends starting from a specific existing SMK-37 firmware codebase (such as Vector37, Makkuro37, or fm1-base/erik37) and explains why",
+    "plan.md says the build runs in WSL2/Linux (not natively on Windows or in Git Bash) with JieLi's pi32v2 toolchain",
+    "plan.md mentions the JieLi AC79 SDK tool files that the build needs",
+    "plan.md gives a build command that produces the SMK-37 Elite package using MODEL=elite (or --model elite)",
+    "plan.md lists what to rename for an own firmware, including a unique data family / store owner tag and the USB device name",
+    "plan.md places presets in the firmware's own store window starting at 0x9D000 (inside 0x9D000-0xBAFFF)",
+    "plan.md names 0xC0000-0xC1FFF (Bluetooth pairing and factory calibration) as a range that must never be written",
+    "plan.md names the boot area 0x0000-0x3FFF as a range that must never be written",
+    "plan.md requires a full flash backup before the first install",
+    "plan.md says to install the Elite-specific package / keep the Elite model identity so returning to stock with M-UPGRADE stays possible"
+  ]
+}

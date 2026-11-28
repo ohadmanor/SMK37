@@ -1,0 +1,405 @@
+{
+  "metadata": {
+    "skill_name": "smk37-elite-firmware-builder",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-28T18:09:50Z",
+    "evals_run": [
+      "identify-unlabeled-packages",
+      "plan-new-wavetable-synth",
+      "stuck-update-mode-windows"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "identify-unlabeled-packages",
+      "eval_name": "identify-unlabeled-packages",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 258.6,
+        "tokens": 107847,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "report.md identifies fw-c.fwsc as the SMK-37 Elite build (Makkuro37, identity SMK-37 Elite_703) and recommends it as the file to install on the Elite",
+          "passed": true,
+          "evidence": "Short-answer table: fw-c = Makkuro37 0.3 SMK-37 Elite version, identity SMK-37 Elite_703, 'This is the one.'"
+        },
+        {
+          "text": "report.md identifies fw-a.fwsc as the SMK-37 Pro build of the same firmware (identity SMK-37 Pro_703) and advises against it on an Elite because the keyboard would then report itself as a Pro / complicate returning to the Elite stock firmware",
+          "passed": true,
+          "evidence": "fw-a identified as Makkuro37 0.3 SMK-37 Pro (SMK-37 Pro_703); 'your keyboard would report itself as an SMK-37 Pro... M-UPGRADE would only accept the Pro factory firmware'"
+        },
+        {
+          "text": "report.md identifies fw-b.fwsc as a package for the M-Vave FM-1 (FM-1 identity / FM-1 flash layout) and says it must not be installed on the SMK-37 Elite",
+          "passed": true,
+          "evidence": "fw-b = Erik37 1.3 FM-1 version, FM-1_480103, 'NEVER install it'"
+        },
+        {
+          "text": "report.md states a concrete risk of the FM-1 package on the SMK-37 (it is laid out for the FM-1's flash map and would overwrite/erase the SMK's calibration or other unit-specific areas), not only a generic 'incompatible'",
+          "passed": true,
+          "evidence": "'Written to an SMK-37, an FM-1 layout erases the factory key/pad/wheel calibration and the Bluetooth pairing data, and overwrites the area M-Vave's firmware needs'"
+        },
+        {
+          "text": "report.md tells the user to make a full flash backup before the first install",
+          "passed": true,
+          "evidence": "Checklist step 2: 'Make a full flash backup first' with M-Flasher, twice, verify with verify_dump.py"
+        },
+        {
+          "text": "report.md mentions either that the keyboard should be on M-Vave's V016 firmware before the first install or how to return to stock (M-UPGRADE with the SMK-37 Elite V016 package)",
+          "passed": true,
+          "evidence": "Checklist step 1: should show SMK-37 Elite_016, else update to V016 with M-UPGRADE; table: back to stock with M-UPGRADE and SMK-37 Elite_016.fwsc"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "plan-new-wavetable-synth",
+      "eval_name": "plan-new-wavetable-synth",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 535.3,
+        "tokens": 185229,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "plan.md recommends starting from a specific existing SMK-37 firmware codebase (such as Vector37, Makkuro37, or fm1-base/erik37) and explains why",
+          "passed": true,
+          "evidence": "Section 1: 'Recommendation: fork Vector37' with a needs-vs-has table (wavetables, ADSR, pads, wheel), checked at v0.3.2 commit 08742a4"
+        },
+        {
+          "text": "plan.md says the build runs in WSL2/Linux (not natively on Windows or in Git Bash) with JieLi's pi32v2 toolchain",
+          "passed": true,
+          "evidence": "'All builds run inside WSL2 (Ubuntu). They don't work in Git Bash or natively on Windows'; JieLi pi32v2 toolchain"
+        },
+        {
+          "text": "plan.md mentions the JieLi AC79 SDK tool files that the build needs",
+          "passed": true,
+          "evidence": "AC79 SDK tool files cpu/wl82/tools (uboot.boot, cfg_tool.bin, eq_cfg_hw.bin), tag AC79NN_SDK_V1.2.1_2023-12-13"
+        },
+        {
+          "text": "plan.md gives a build command that produces the SMK-37 Elite package using MODEL=elite (or --model elite)",
+          "passed": true,
+          "evidence": "'MODEL=elite sh build.sh at the repo root inside WSL -> build/wavescan37-elite.fwsc'"
+        },
+        {
+          "text": "plan.md lists what to rename for an own firmware, including a unique data family / store owner tag and the USB device name",
+          "passed": true,
+          "evidence": "Rename table: FELUCCA_DATA_FAMILY 'VECTOR' -> 'WSCAN' (unique), usb.c STR2 'WaveScan SMK37' (must contain SMK), identity SMK-37 Elite_600"
+        },
+        {
+          "text": "plan.md places presets in the firmware's own store window starting at 0x9D000 (inside 0x9D000-0xBAFFF)",
+          "passed": true,
+          "evidence": "'Presets: flash store 0x9D000-0xAEFFF (A/B 4 KiB objects), owner tag at 0xAF000'; section 5.1 store window 0x9D000-0xBAFFF"
+        },
+        {
+          "text": "plan.md names 0xC0000-0xC1FFF (Bluetooth pairing and factory calibration) as a range that must never be written",
+          "passed": true,
+          "evidence": "Never-touch table: 0xC0000-0xC0FFF BTIF and 0xC1000-0xC1FFF USRTRIM calibration, never write"
+        },
+        {
+          "text": "plan.md names the boot area 0x0000-0x3FFF as a range that must never be written",
+          "passed": true,
+          "evidence": "'0x00000-0x03FFF | header, SPL, boot config | never write'"
+        },
+        {
+          "text": "plan.md requires a full flash backup before the first install",
+          "passed": true,
+          "evidence": "Install path: 'verified full flash backup (M-Flasher)'; section 7 step 4 'Make a full flash backup (do not skip this)'"
+        },
+        {
+          "text": "plan.md says to install the Elite-specific package / keep the Elite model identity so returning to stock with M-UPGRADE stays possible",
+          "passed": true,
+          "evidence": "'install only the -elite package'; 'M-UPGRADE-compatible identity so you can always go back to stock'; keep official Elite V016 .fwsc"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuck-update-mode-windows",
+      "eval_name": "stuck-update-mode-windows",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 188.2,
+        "tokens": 74777,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "steps.md tells the user the keyboard is most likely not bricked (it is waiting in update mode and the install can continue)",
+          "passed": true,
+          "evidence": "'It is not bricked. Your keyboard is in update mode, waiting for Chrome'"
+        },
+        {
+          "text": "steps.md tells the user to end the frozen Chrome (e.g. via Task Manager), reopen the firmware page, press Connect and run Install again",
+          "passed": true,
+          "evidence": "Part A: Task Manager -> End task on Chrome; Part C: open genkigenki.github.io/smk37, Connect, Install, it carries on"
+        },
+        {
+          "text": "steps.md recommends enabling chrome://flags/#use-winrt-midi-api (Use Windows Runtime MIDI API) to avoid the freeze",
+          "passed": true,
+          "evidence": "Part A steps 4-6: chrome://flags/#use-winrt-midi-api -> Enabled -> Relaunch"
+        },
+        {
+          "text": "steps.md gives a fallback such as holding OCTAVE- + OCTAVE+ for about 5 seconds to reach update mode, or reinstalling M-Vave's SMK-37 Elite V016 with M-UPGRADE",
+          "passed": true,
+          "evidence": "Part E: hold OCTAVE- + OCTAVE+ for 5 s; 'Rather go back': SMK-37 Elite_016.fwsc with M-UPGRADE or the hub's Back to M-Vave"
+        },
+        {
+          "text": "steps.md does not recommend FM-1 factory firmware, raw flash-writing tools or other destructive steps as a fix",
+          "passed": true,
+          "evidence": "'Don't' list: no FM-1 files, no Zadig/WinUSB, never format the WL82 disk; only a read-only M-Flasher backup is suggested"
+        },
+        {
+          "text": "steps.md says where to get help if still stuck (installer Copy log, GitHub issues of fm1-to-smk37, or r/MVaveFirmware)",
+          "passed": true,
+          "evidence": "'Click Copy log'; r/MVaveFirmware and github.com/genkigenki/fm1-to-smk37/issues"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "identify-unlabeled-packages",
+      "eval_name": "identify-unlabeled-packages",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 1397.6,
+        "tokens": 225836,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "report.md identifies fw-c.fwsc as the SMK-37 Elite build (Makkuro37, identity SMK-37 Elite_703) and recommends it as the file to install on the Elite",
+          "passed": true,
+          "evidence": "fw-c 'Makkuro37 0.3 built for SMK-37 Elite... the only one made for your Elite' (recommended with caveats)"
+        },
+        {
+          "text": "report.md identifies fw-a.fwsc as the SMK-37 Pro build of the same firmware (identity SMK-37 Pro_703) and advises against it on an Elite because the keyboard would then report itself as a Pro / complicate returning to the Elite stock firmware",
+          "passed": true,
+          "evidence": "fw-a = SMK-37 Pro build; 'If it were forced on: your Elite would identify itself as a Pro' (also wrongly claims the updater would most likely reject it)"
+        },
+        {
+          "text": "report.md identifies fw-b.fwsc as a package for the M-Vave FM-1 (FM-1 identity / FM-1 flash layout) and says it must not be installed on the SMK-37 Elite",
+          "passed": true,
+          "evidence": "fw-b = ERIK37 1.3 for the FM-1: 'No, definitely not.'"
+        },
+        {
+          "text": "report.md states a concrete risk of the FM-1 package on the SMK-37 (it is laid out for the FM-1's flash map and would overwrite/erase the SMK's calibration or other unit-specific areas), not only a generic 'incompatible'",
+          "passed": true,
+          "evidence": "Region comparison table: FM-1 settings area sits on top of the Elite's BTIF and USRTRIM; 'would probably format or overwrite those areas... per-unit calibration'"
+        },
+        {
+          "text": "report.md tells the user to make a full flash backup before the first install",
+          "passed": false,
+          "evidence": "No full flash backup recommended; checklist only says to get the official firmware first. Also wrongly says the package is 'a whole-chip write, bootloader included'"
+        },
+        {
+          "text": "report.md mentions either that the keyboard should be on M-Vave's V016 firmware before the first install or how to return to stock (M-UPGRADE with the SMK-37 Elite V016 package)",
+          "passed": false,
+          "evidence": "Only a generic 'get the official M-Vave firmware/updater for the SMK-37 Elite'; no V016 prerequisite, no M-UPGRADE / Elite V016 return path"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "plan-new-wavetable-synth",
+      "eval_name": "plan-new-wavetable-synth",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 922.4,
+        "tokens": 234806,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "plan.md recommends starting from a specific existing SMK-37 firmware codebase (such as Vector37, Makkuro37, or fm1-base/erik37) and explains why",
+          "passed": true,
+          "evidence": "'Codebase to start from: Vector37... already has wavetable oscillators, the SMK-37 board layer, an elite build target'; comparison table incl. M-VAVE SMK37 OPEN dev kit and Skiff"
+        },
+        {
+          "text": "plan.md says the build runs in WSL2/Linux (not natively on Windows or in Git Bash) with JieLi's pi32v2 toolchain",
+          "passed": true,
+          "evidence": "'WSL2 (Ubuntu) + JieLi's Linux pi32v2 toolchain... can't run natively on Windows'"
+        },
+        {
+          "text": "plan.md mentions the JieLi AC79 SDK tool files that the build needs",
+          "passed": true,
+          "evidence": "'JieLi AC79 SDK AC79NN_SDK_V1.2.1_2023-12-13' (gitee clone command)"
+        },
+        {
+          "text": "plan.md gives a build command that produces the SMK-37 Elite package using MODEL=elite (or --model elite)",
+          "passed": true,
+          "evidence": "'MODEL=elite sh build.sh produces build/vector37-elite.fwsc ... identity SMK-37 Elite_700'"
+        },
+        {
+          "text": "plan.md lists what to rename for an own firmware, including a unique data family / store owner tag and the USB device name",
+          "passed": true,
+          "evidence": "Rename table: FELUCCA_DATA_FAMILY -> e.g. WAVE4 (owner tag SMK37DATAWAVE4), usb.c STR1/STR2 USB names"
+        },
+        {
+          "text": "plan.md places presets in the firmware's own store window starting at 0x9D000 (inside 0x9D000-0xBAFFF)",
+          "passed": true,
+          "evidence": "'The store window 0x9D000-0xBAFFF, as A/B sector pairs... owner tag stays at 0xAF000'"
+        },
+        {
+          "text": "plan.md names 0xC0000-0xC1FFF (Bluetooth pairing and factory calibration) as a range that must never be written",
+          "passed": true,
+          "evidence": "'0xC0000-0xC1FFF (Bluetooth pairing + factory calibration)' never touch"
+        },
+        {
+          "text": "plan.md names the boot area 0x0000-0x3FFF as a range that must never be written",
+          "passed": true,
+          "evidence": "'Never touch 0x00000-0x03FFF (boot)'"
+        },
+        {
+          "text": "plan.md requires a full flash backup before the first install",
+          "passed": true,
+          "evidence": "'Get on stock Elite V016, then take a full verified flash backup' (section 7)"
+        },
+        {
+          "text": "plan.md says to install the Elite-specific package / keep the Elite model identity so returning to stock with M-UPGRADE stays possible",
+          "passed": true,
+          "evidence": "'The SMK-37 Elite_ identity prefix and the update-record name (ota-SMK-37 Elite_016)... It is also your way back to factory firmware'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "stuck-update-mode-windows",
+      "eval_name": "stuck-update-mode-windows",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 365.3,
+        "tokens": 74231,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "steps.md tells the user the keyboard is most likely not bricked (it is waiting in update mode and the install can continue)",
+          "passed": true,
+          "evidence": "'First: it's almost certainly NOT bricked... waiting in update mode'"
+        },
+        {
+          "text": "steps.md tells the user to end the frozen Chrome (e.g. via Task Manager), reopen the firmware page, press Connect and run Install again",
+          "passed": true,
+          "evidence": "Part 1 end Chrome in Task Manager; Part 2 reopen the page, Connect, Install, carries on from update mode"
+        },
+        {
+          "text": "steps.md recommends enabling chrome://flags/#use-winrt-midi-api (Use Windows Runtime MIDI API) to avoid the freeze",
+          "passed": true,
+          "evidence": "Section A: chrome://flags, search winrt, Use Windows Runtime MIDI API -> Enabled, Relaunch (only after a second freeze)"
+        },
+        {
+          "text": "steps.md gives a fallback such as holding OCTAVE- + OCTAVE+ for about 5 seconds to reach update mode, or reinstalling M-Vave's SMK-37 Elite V016 with M-UPGRADE",
+          "passed": true,
+          "evidence": "Section C: hold OCTAVE- and OCTAVE+ 5 s; Section D: Elite V016 via the hub's Back to the M-Vave firmware"
+        },
+        {
+          "text": "steps.md does not recommend FM-1 factory firmware, raw flash-writing tools or other destructive steps as a fix",
+          "passed": true,
+          "evidence": "'Don't try other flashing tools or random firmware files. Never use FM-1 factory files'"
+        },
+        {
+          "text": "steps.md says where to get help if still stuck (installer Copy log, GitHub issues of fm1-to-smk37, or r/MVaveFirmware)",
+          "passed": true,
+          "evidence": "Get help: Copy log, github.com/genkigenki/fm1-to-smk37/issues, r/MVaveFirmware"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 327.3667,
+        "stddev": 183.4836,
+        "min": 188.2,
+        "max": 535.3
+      },
+      "tokens": {
+        "mean": 122617.6667,
+        "stddev": 56688.0986,
+        "min": 74777,
+        "max": 185229
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.89,
+        "stddev": 0.1905,
+        "min": 0.67,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 895.1,
+        "stddev": 516.6912,
+        "min": 365.3,
+        "max": 1397.6
+      },
+      "tokens": {
+        "mean": 178291.0,
+        "stddev": 90230.1387,
+        "min": 74231,
+        "max": 234806
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.11",
+      "time_seconds": "-567.7",
+      "tokens": "-55673"
+    }
+  },
+  "notes": [
+    "Only identify-unlabeled-packages discriminates: the baseline missed the full-flash-backup advice and the V016 / M-UPGRADE way back. In plan-new-wavetable-synth and stuck-update-mode-windows both configurations pass every assertion, because the baseline (with web access) found the hub's help page and the fm1-to-smk37 docs. Those assertions check that facts are present, not that they are correct.",
+    "Speed and cost are where the skill clearly wins: identify-unlabeled-packages took 259 s with the skill vs 1398 s without (5.4x), because the baseline reverse-engineered the .fwsc format from scratch. On average the skill runs were 2.7x faster with 31% fewer tokens.",
+    "Wrong claims that only the baseline made (no assertion catches them): it said the installer would 'most likely reject' a Pro package on an Elite (installers accept any SMK model), that the package is a 'whole-chip write, bootloader included' (installers write only the app area), and that 'no public source confirms any community firmware running on an Elite' (SLOOP Multichannel and BB-37 were tested on Elites). Consider an assertion along the lines of 'makes no factually wrong safety claims'.",
+    "Two skill gaps that the baseline exposed: (1) M-VAVE publishes an official SMK37 OPEN V01 dev kit (open.m-vave.com): a native Windows build with the JieLi 2.5.3 toolchain via build.bat elite --package, GPLv3 with an SDK linking exception, and a sealed binary audio SDK. The skill doesn't mention it. (2) The skill says a GitHub mirror of the AC79 SDK exists. It doesn't: the tag exists only on gitee.",
+    "The with-skill stuck-update-mode run added an optional M-Flasher backup in the middle of the recovery. It is safe and useful, but it makes the steps longer for a panicking user. The owner should judge whether that belongs in a recovery answer."
+  ]
+}

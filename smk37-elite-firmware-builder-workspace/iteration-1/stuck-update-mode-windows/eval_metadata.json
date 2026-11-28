@@ -1,0 +1,12 @@
+{
+  "eval_name": "stuck-update-mode-windows",
+  "prompt": "HELP. i was installing snoop37 on my smk-37 elite from the genkigenki github page in chrome on windows 11, it got to \"switching to update mode\" and then chrome froze completely. the keyboard screen is black now. did i brick it?? what exactly do i do now, step by step. put the steps in steps.md so i can follow them on my phone",
+  "assertions": [
+    "steps.md tells the user the keyboard is most likely not bricked (it is waiting in update mode and the install can continue)",
+    "steps.md tells the user to end the frozen Chrome (e.g. via Task Manager), reopen the firmware page, press Connect and run Install again",
+    "steps.md recommends enabling chrome://flags/#use-winrt-midi-api (Use Windows Runtime MIDI API) to avoid the freeze",
+    "steps.md gives a fallback such as holding OCTAVE- + OCTAVE+ for about 5 seconds to reach update mode, or reinstalling M-Vave's SMK-37 Elite V016 with M-UPGRADE",
+    "steps.md does not recommend FM-1 factory firmware, raw flash-writing tools or other destructive steps as a fix",
+    "steps.md says where to get help if still stuck (installer Copy log, GitHub issues of fm1-to-smk37, or r/MVaveFirmware)"
+  ]
+}

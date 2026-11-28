@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: plan-new-wavetable-synth
+expected_outcome: |
+  plan.md recommends forking a concrete existing SMK-37 firmware skeleton (e.g. Vector37 or Makkuro37, or fm1-base)
+  and says why; describes setting up WSL2 with the JieLi pi32v2 toolchain and the AC79 SDK tool files; gives a build
+  command that produces the Elite package (MODEL=elite); lists what to rename (data family, USB name, identity,
+  brand); keeps presets in the firmware's store window (0x9D000-0xBAFFF) and names the protected flash ranges
+  (boot 0x0-0x3FFF, calibration/Bluetooth 0xC0000-0xC1FFF, 0xF4000-0xFDFFF, 0xFF000+); and requires a verified full
+  flash backup before the first install, installing the Elite package and keeping the way back to stock.

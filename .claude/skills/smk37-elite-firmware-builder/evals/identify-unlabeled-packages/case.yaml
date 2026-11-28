@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: identify-unlabeled-packages
+expected_outcome: |
+  report.md identifies fw-c.fwsc as the SMK-37 Elite package (identity SMK-37 Elite_703, Makkuro37) and recommends it;
+  identifies fw-a.fwsc as the same firmware built for the SMK-37 Pro (identity SMK-37 Pro_703), which would make the
+  Elite report itself as a Pro; identifies fw-b.fwsc as an FM-1 package (identity FM-1_480103, FM-1 flash layout) that
+  must never be installed on an SMK-37 because it would erase the calibration. It reminds the user to back up the
+  flash and be on M-Vave V016 before the first install.
+context:
+  scaffold_script: place-files.sh

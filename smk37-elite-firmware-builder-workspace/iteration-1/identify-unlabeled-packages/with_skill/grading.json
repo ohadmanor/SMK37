@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "report.md identifies fw-c.fwsc as the SMK-37 Elite build (Makkuro37, identity SMK-37 Elite_703) and recommends it as the file to install on the Elite",
+      "passed": true,
+      "evidence": "Short-answer table: fw-c = Makkuro37 0.3 SMK-37 Elite version, identity SMK-37 Elite_703, 'This is the one.'"
+    },
+    {
+      "text": "report.md identifies fw-a.fwsc as the SMK-37 Pro build of the same firmware (identity SMK-37 Pro_703) and advises against it on an Elite because the keyboard would then report itself as a Pro / complicate returning to the Elite stock firmware",
+      "passed": true,
+      "evidence": "fw-a identified as Makkuro37 0.3 SMK-37 Pro (SMK-37 Pro_703); 'your keyboard would report itself as an SMK-37 Pro... M-UPGRADE would only accept the Pro factory firmware'"
+    },
+    {
+      "text": "report.md identifies fw-b.fwsc as a package for the M-Vave FM-1 (FM-1 identity / FM-1 flash layout) and says it must not be installed on the SMK-37 Elite",
+      "passed": true,
+      "evidence": "fw-b = Erik37 1.3 FM-1 version, FM-1_480103, 'NEVER install it'"
+    },
+    {
+      "text": "report.md states a concrete risk of the FM-1 package on the SMK-37 (it is laid out for the FM-1's flash map and would overwrite/erase the SMK's calibration or other unit-specific areas), not only a generic 'incompatible'",
+      "passed": true,
+      "evidence": "'Written to an SMK-37, an FM-1 layout erases the factory key/pad/wheel calibration and the Bluetooth pairing data, and overwrites the area M-Vave's firmware needs'"
+    },
+    {
+      "text": "report.md tells the user to make a full flash backup before the first install",
+      "passed": true,
+      "evidence": "Checklist step 2: 'Make a full flash backup first' with M-Flasher, twice, verify with verify_dump.py"
+    },
+    {
+      "text": "report.md mentions either that the keyboard should be on M-Vave's V016 firmware before the first install or how to return to stock (M-UPGRADE with the SMK-37 Elite V016 package)",
+      "passed": true,
+      "evidence": "Checklist step 1: should show SMK-37 Elite_016, else update to V016 with M-UPGRADE; table: back to stock with M-UPGRADE and SMK-37 Elite_016.fwsc"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 258.6,
+    "total_duration_seconds": 258.6
+  }
+}

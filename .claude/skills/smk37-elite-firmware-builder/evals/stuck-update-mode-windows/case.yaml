@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: stuck-update-mode-windows
+expected_outcome: |
+  steps.md reassures the user the keyboard is not bricked (it is waiting in update mode); tells them to end the
+  frozen Chrome in Task Manager, reopen the firmware page, press Connect and Install again so the install continues;
+  recommends enabling chrome://flags/#use-winrt-midi-api (Use Windows Runtime MIDI API) to avoid the freeze; gives
+  fallbacks (power-cycle and retry, OCTAVE- + OCTAVE+ held 5 s, or back to M-Vave's SMK-37 Elite V016 with M-UPGRADE)
+  without recommending anything destructive such as FM-1 factory files or raw flash writes; and points to Copy log /
+  GitHub issues / r/MVaveFirmware if still stuck.

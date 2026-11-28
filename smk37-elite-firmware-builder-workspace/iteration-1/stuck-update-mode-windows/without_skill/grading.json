@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "steps.md tells the user the keyboard is most likely not bricked (it is waiting in update mode and the install can continue)",
+      "passed": true,
+      "evidence": "'First: it's almost certainly NOT bricked... waiting in update mode'"
+    },
+    {
+      "text": "steps.md tells the user to end the frozen Chrome (e.g. via Task Manager), reopen the firmware page, press Connect and run Install again",
+      "passed": true,
+      "evidence": "Part 1 end Chrome in Task Manager; Part 2 reopen the page, Connect, Install, carries on from update mode"
+    },
+    {
+      "text": "steps.md recommends enabling chrome://flags/#use-winrt-midi-api (Use Windows Runtime MIDI API) to avoid the freeze",
+      "passed": true,
+      "evidence": "Section A: chrome://flags, search winrt, Use Windows Runtime MIDI API -> Enabled, Relaunch (only after a second freeze)"
+    },
+    {
+      "text": "steps.md gives a fallback such as holding OCTAVE- + OCTAVE+ for about 5 seconds to reach update mode, or reinstalling M-Vave's SMK-37 Elite V016 with M-UPGRADE",
+      "passed": true,
+      "evidence": "Section C: hold OCTAVE- and OCTAVE+ 5 s; Section D: Elite V016 via the hub's Back to the M-Vave firmware"
+    },
+    {
+      "text": "steps.md does not recommend FM-1 factory firmware, raw flash-writing tools or other destructive steps as a fix",
+      "passed": true,
+      "evidence": "'Don't try other flashing tools or random firmware files. Never use FM-1 factory files'"
+    },
+    {
+      "text": "steps.md says where to get help if still stuck (installer Copy log, GitHub issues of fm1-to-smk37, or r/MVaveFirmware)",
+      "passed": true,
+      "evidence": "Get help: Copy log, github.com/genkigenki/fm1-to-smk37/issues, r/MVaveFirmware"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 365.3,
+    "total_duration_seconds": 365.3
+  }
+}

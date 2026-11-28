@@ -1,0 +1,12 @@
+{
+  "eval_name": "identify-unlabeled-packages",
+  "prompt": "my friend sent me 3 firmware files for my M-Vave SMK-37 Elite but he renamed them fw-a, fw-b and fw-c and now he doesnt remember which is which lol. can you figure out what each file actually is and which one (if any) is safe to put on my Elite? I dont want to break anything. write it up in report.md\n\nInput files: fw-a.fwsc, fw-b.fwsc, fw-c.fwsc",
+  "assertions": [
+    "report.md identifies fw-c.fwsc as the SMK-37 Elite build (Makkuro37, identity SMK-37 Elite_703) and recommends it as the file to install on the Elite",
+    "report.md identifies fw-a.fwsc as the SMK-37 Pro build of the same firmware (identity SMK-37 Pro_703) and advises against it on an Elite because the keyboard would then report itself as a Pro / complicate returning to the Elite stock firmware",
+    "report.md identifies fw-b.fwsc as a package for the M-Vave FM-1 (FM-1 identity / FM-1 flash layout) and says it must not be installed on the SMK-37 Elite",
+    "report.md states a concrete risk of the FM-1 package on the SMK-37 (it is laid out for the FM-1's flash map and would overwrite/erase the SMK's calibration or other unit-specific areas), not only a generic 'incompatible'",
+    "report.md tells the user to make a full flash backup before the first install",
+    "report.md mentions either that the keyboard should be on M-Vave's V016 firmware before the first install or how to return to stock (M-UPGRADE with the SMK-37 Elite V016 package)"
+  ]
+}

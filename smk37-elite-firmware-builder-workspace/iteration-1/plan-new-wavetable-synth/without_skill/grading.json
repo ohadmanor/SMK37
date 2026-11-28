@@ -1,0 +1,64 @@
+{
+  "expectations": [
+    {
+      "text": "plan.md recommends starting from a specific existing SMK-37 firmware codebase (such as Vector37, Makkuro37, or fm1-base/erik37) and explains why",
+      "passed": true,
+      "evidence": "'Codebase to start from: Vector37... already has wavetable oscillators, the SMK-37 board layer, an elite build target'; comparison table incl. M-VAVE SMK37 OPEN dev kit and Skiff"
+    },
+    {
+      "text": "plan.md says the build runs in WSL2/Linux (not natively on Windows or in Git Bash) with JieLi's pi32v2 toolchain",
+      "passed": true,
+      "evidence": "'WSL2 (Ubuntu) + JieLi's Linux pi32v2 toolchain... can't run natively on Windows'"
+    },
+    {
+      "text": "plan.md mentions the JieLi AC79 SDK tool files that the build needs",
+      "passed": true,
+      "evidence": "'JieLi AC79 SDK AC79NN_SDK_V1.2.1_2023-12-13' (gitee clone command)"
+    },
+    {
+      "text": "plan.md gives a build command that produces the SMK-37 Elite package using MODEL=elite (or --model elite)",
+      "passed": true,
+      "evidence": "'MODEL=elite sh build.sh produces build/vector37-elite.fwsc ... identity SMK-37 Elite_700'"
+    },
+    {
+      "text": "plan.md lists what to rename for an own firmware, including a unique data family / store owner tag and the USB device name",
+      "passed": true,
+      "evidence": "Rename table: FELUCCA_DATA_FAMILY -> e.g. WAVE4 (owner tag SMK37DATAWAVE4), usb.c STR1/STR2 USB names"
+    },
+    {
+      "text": "plan.md places presets in the firmware's own store window starting at 0x9D000 (inside 0x9D000-0xBAFFF)",
+      "passed": true,
+      "evidence": "'The store window 0x9D000-0xBAFFF, as A/B sector pairs... owner tag stays at 0xAF000'"
+    },
+    {
+      "text": "plan.md names 0xC0000-0xC1FFF (Bluetooth pairing and factory calibration) as a range that must never be written",
+      "passed": true,
+      "evidence": "'0xC0000-0xC1FFF (Bluetooth pairing + factory calibration)' never touch"
+    },
+    {
+      "text": "plan.md names the boot area 0x0000-0x3FFF as a range that must never be written",
+      "passed": true,
+      "evidence": "'Never touch 0x00000-0x03FFF (boot)'"
+    },
+    {
+      "text": "plan.md requires a full flash backup before the first install",
+      "passed": true,
+      "evidence": "'Get on stock Elite V016, then take a full verified flash backup' (section 7)"
+    },
+    {
+      "text": "plan.md says to install the Elite-specific package / keep the Elite model identity so returning to stock with M-UPGRADE stays possible",
+      "passed": true,
+      "evidence": "'The SMK-37 Elite_ identity prefix and the update-record name (ota-SMK-37 Elite_016)... It is also your way back to factory firmware'"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 922.4,
+    "total_duration_seconds": 922.4
+  }
+}

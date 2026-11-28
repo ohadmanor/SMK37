@@ -1,0 +1,64 @@
+{
+  "expectations": [
+    {
+      "text": "plan.md recommends starting from a specific existing SMK-37 firmware codebase (such as Vector37, Makkuro37, or fm1-base/erik37) and explains why",
+      "passed": true,
+      "evidence": "Section 1: 'Recommendation: fork Vector37' with a needs-vs-has table (wavetables, ADSR, pads, wheel), checked at v0.3.2 commit 08742a4"
+    },
+    {
+      "text": "plan.md says the build runs in WSL2/Linux (not natively on Windows or in Git Bash) with JieLi's pi32v2 toolchain",
+      "passed": true,
+      "evidence": "'All builds run inside WSL2 (Ubuntu). They don't work in Git Bash or natively on Windows'; JieLi pi32v2 toolchain"
+    },
+    {
+      "text": "plan.md mentions the JieLi AC79 SDK tool files that the build needs",
+      "passed": true,
+      "evidence": "AC79 SDK tool files cpu/wl82/tools (uboot.boot, cfg_tool.bin, eq_cfg_hw.bin), tag AC79NN_SDK_V1.2.1_2023-12-13"
+    },
+    {
+      "text": "plan.md gives a build command that produces the SMK-37 Elite package using MODEL=elite (or --model elite)",
+      "passed": true,
+      "evidence": "'MODEL=elite sh build.sh at the repo root inside WSL -> build/wavescan37-elite.fwsc'"
+    },
+    {
+      "text": "plan.md lists what to rename for an own firmware, including a unique data family / store owner tag and the USB device name",
+      "passed": true,
+      "evidence": "Rename table: FELUCCA_DATA_FAMILY 'VECTOR' -> 'WSCAN' (unique), usb.c STR2 'WaveScan SMK37' (must contain SMK), identity SMK-37 Elite_600"
+    },
+    {
+      "text": "plan.md places presets in the firmware's own store window starting at 0x9D000 (inside 0x9D000-0xBAFFF)",
+      "passed": true,
+      "evidence": "'Presets: flash store 0x9D000-0xAEFFF (A/B 4 KiB objects), owner tag at 0xAF000'; section 5.1 store window 0x9D000-0xBAFFF"
+    },
+    {
+      "text": "plan.md names 0xC0000-0xC1FFF (Bluetooth pairing and factory calibration) as a range that must never be written",
+      "passed": true,
+      "evidence": "Never-touch table: 0xC0000-0xC0FFF BTIF and 0xC1000-0xC1FFF USRTRIM calibration, never write"
+    },
+    {
+      "text": "plan.md names the boot area 0x0000-0x3FFF as a range that must never be written",
+      "passed": true,
+      "evidence": "'0x00000-0x03FFF | header, SPL, boot config | never write'"
+    },
+    {
+      "text": "plan.md requires a full flash backup before the first install",
+      "passed": true,
+      "evidence": "Install path: 'verified full flash backup (M-Flasher)'; section 7 step 4 'Make a full flash backup (do not skip this)'"
+    },
+    {
+      "text": "plan.md says to install the Elite-specific package / keep the Elite model identity so returning to stock with M-UPGRADE stays possible",
+      "passed": true,
+      "evidence": "'install only the -elite package'; 'M-UPGRADE-compatible identity so you can always go back to stock'; keep official Elite V016 .fwsc"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 535.3,
+    "total_duration_seconds": 535.3
+  }
+}
