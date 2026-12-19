@@ -1,6 +1,6 @@
 # DrySynth37 (v1.0.1) — Unified Dry Synth Keyboard Firmware for M-Vave SMK-37 Elite
 
-**DrySynth37 v1.0.1** turns the **M-Vave SMK-37 Elite** into a dedicated, pure **dry synth keyboard** with **445 curated, deduplicated factory sounds + 32 User Flash slots**, organized in a **deterministic General MIDI (GM) category order** (displays `DrySynth37 v1.0.1` on the startup splash screen).
+**DrySynth37 v1.0.1** turns the **M-Vave SMK-37 Elite** into a dedicated, pure **dry synth keyboard** with **420 curated, deduplicated factory sounds + 32 User Flash slots**, organized in a **deterministic General MIDI (GM) category order** (displays `DrySynth37 v1.0.1` on the startup splash screen).
 
 It merges the synth engines and sound libraries from four open-source repositories—[`Jr-106`](https://github.com/fabiolopesmusic/Jr-106), [`organvave`](https://github.com/ruppert/organvave), [`winampFM`](https://github.com/hericdk/winampFM), and [`smk37_open`](https://github.com/m-vave/smk37_open)—while stripping out all sequencer/looper features and all audio effects (no delay, reverb, chorus, or master FX) for pure dry sound, maximum preset capacity, and instant live playability.
 
@@ -8,7 +8,7 @@ It merges the synth engines and sound libraries from four open-source repositori
 
 ## Key Features
 
-- **445 Unique Curated Factory Sounds + 32 User Slots:** One unified list sorted deterministically in **General MIDI (GM 001–129 + 130 USER)** order across 15 musical categories (`PIANO`, `CHROMATIC`, `ORGAN`, `GUITAR`, `BASS`, `STRINGS`, `BRASS`, `REED/PIPE`, `SYN LEAD`, `SYN PAD`, `SYN FX`, `ETHNIC`, `PERC/DRUMS`, `SFX`, `USER`).
+- **420 Unique Curated Factory Sounds + 32 User Slots:** One unified list sorted deterministically in **General MIDI (GM 001–129 + 130 USER)** order across 15 musical categories (`PIANO`, `CHROMATIC`, `ORGAN`, `GUITAR`, `BASS`, `STRINGS`, `BRASS`, `REED/PIPE`, `SYN LEAD`, `SYN PAD`, `SYN FX`, `ETHNIC`, `PERC/DRUMS`, `SFX`, `USER`).
 - **Zero Sequencer & Zero Effects:** Pure dry audio straight from the synth engines (`FELUCCA_DRY=1`).
 - **Dual-Mode 16 RGB Pads (`KNOB BANK` + `PAD BANK`):**
   - **`KNOB BANK` OFF (Default):** Play a separate **Pad Instrument** on the 16 velocity pads (default: **`DEEP KIT`**) simultaneously while playing any sound (default: **`PIANO`**) on the 37 velocity keys!
@@ -35,7 +35,7 @@ It merges the synth engines and sound libraries from four open-source repositori
 | **`K1`** (Leftmost) | **Master Volume** (live `VOL %` shown in top status bar) |
 | **`K2` – `K6`** | **Direct Sound Edit** parameters (`KNOB BANK` flips Tone vs Env/Glide when in Editor) |
 | **`K7`** (2nd from right) | **Change Category** (`PIANO` → `CHROMATIC` → `ORGAN` → ... → `USER`) |
-| **`K8`** (Rightmost) | **Change Sound** (Previous / Next sound `#001`–`#477`) |
+| **`K8`** (Rightmost) | **Change Sound** (Previous / Next sound `#001`–`#452`) |
 
 ### 2. Navigation & Function Buttons
 | Button | Function |
@@ -181,399 +181,374 @@ Built on the open-source SMK-37 community ecosystem (GPL-3.0-only):
 | 048 | 015 | CHROMATIC | `Ping Bell` | Jr-106 | `JUNO` |
 | 049 | 015 | CHROMATIC | `Pluck Bell` | Jr-106 | `JUNO` |
 | 050 | 015 | CHROMATIC | `RING BELL` | Felucca/winampFM | `TRIO` |
-| 051 | 015 | CHROMATIC | `Space Chime` | Jr-106 | `JUNO` |
-| 052 | 015 | CHROMATIC | `Space Chimes` | Jr-106 | `JUNO` |
-| 053 | 015 | CHROMATIC | `TUB BELLS` | DX7 (smk37_open) | `DX7` |
-| 054 | 016 | CHROMATIC | `KALIMBA` | DX7 (smk37_open) | `DX7` |
-| 055 | 017 | ORGAN | `BALLAD` | Organvave | `ORGAN` |
-| 056 | 017 | ORGAN | `BLUES` | Organvave | `ORGAN` |
-| 057 | 017 | ORGAN | `BRASS HORN` | Organvave | `ORGAN` |
-| 058 | 017 | ORGAN | `Brassy Organ` | Jr-106 | `JUNO` |
-| 059 | 017 | ORGAN | `BRIGHT` | Organvave | `ORGAN` |
-| 060 | 017 | ORGAN | `BRIGHT GRIT` | Organvave | `ORGAN` |
-| 061 | 017 | ORGAN | `CATHEDRAL` | Organvave | `ORGAN` |
-| 062 | 017 | ORGAN | `CLOUD CHOIR` | Organvave | `ORGAN` |
-| 063 | 017 | ORGAN | `Combo Organ` | Jr-106 | `JUNO` |
-| 064 | 017 | ORGAN | `Combo Organ I` | Jr-106 | `JUNO` |
-| 065 | 017 | ORGAN | `Combo Organ II` | Jr-106 | `JUNO` |
-| 066 | 017 | ORGAN | `Combo Organ III` | Jr-106 | `JUNO` |
-| 067 | 017 | ORGAN | `DELAY BLUES` | Organvave | `ORGAN` |
-| 068 | 017 | ORGAN | `DIRTY BLUES` | Organvave | `ORGAN` |
-| 069 | 017 | ORGAN | `Drawbar Organ` | Jr-106 | `JUNO` |
-| 070 | 017 | ORGAN | `ECHO JAZZ` | Organvave | `ORGAN` |
-| 071 | 017 | ORGAN | `ECHO SWELL` | Organvave | `ORGAN` |
-| 072 | 017 | ORGAN | `EDGY LEAD` | Organvave | `ORGAN` |
-| 073 | 017 | ORGAN | `EQUAL JAZZ` | Organvave | `ORGAN` |
-| 074 | 017 | ORGAN | `Frontier Organ` | Jr-106 | `JUNO` |
-| 075 | 017 | ORGAN | `FULL DRAW` | Organvave | `ORGAN` |
-| 076 | 017 | ORGAN | `FULL ORGAN` | Organvave | `ORGAN` |
-| 077 | 017 | ORGAN | `FUZZ ORGAN` | Organvave | `ORGAN` |
-| 078 | 017 | ORGAN | `GEAR 50 HZ` | Organvave | `ORGAN` |
-| 079 | 017 | ORGAN | `GOSPEL` | Organvave | `ORGAN` |
-| 080 | 017 | ORGAN | `GOSPEL FAST` | Organvave | `ORGAN` |
-| 081 | 017 | ORGAN | `GOSPEL HYMN` | Organvave | `ORGAN` |
-| 082 | 017 | ORGAN | `HALL WASH` | Organvave | `ORGAN` |
-| 083 | 017 | ORGAN | `JAZZ B3` | Organvave | `ORGAN` |
-| 084 | 017 | ORGAN | `JAZZ WALK` | Organvave | `ORGAN` |
-| 085 | 017 | ORGAN | `LATIN BOSS` | Organvave | `ORGAN` |
-| 086 | 017 | ORGAN | `MELLOW` | Organvave | `ORGAN` |
-| 087 | 017 | ORGAN | `MR. GARNER` | Organvave | `ORGAN` |
-| 088 | 017 | ORGAN | `ORGAN` | Felucca/winampFM | `PHASE` |
-| 089 | 017 | ORGAN | `Organ 1` | Jr-106 | `JUNO` |
-| 090 | 017 | ORGAN | `Organ 2` | Jr-106 | `JUNO` |
-| 091 | 017 | ORGAN | `Organ 3` | Jr-106 | `JUNO` |
-| 092 | 017 | ORGAN | `ORGAN 4` | DX7 (smk37_open) | `DX7` |
-| 093 | 017 | ORGAN | `ORGAN 5` | DX7 (smk37_open) | `DX7` |
-| 094 | 017 | ORGAN | `ORGAN 6` | DX7 (smk37_open) | `DX7` |
-| 095 | 017 | ORGAN | `ORGAN 7` | DX7 (smk37_open) | `DX7` |
-| 096 | 017 | ORGAN | `ORGAN 8` | DX7 (smk37_open) | `DX7` |
-| 097 | 017 | ORGAN | `Organ I` | Jr-106 | `JUNO` |
-| 098 | 017 | ORGAN | `Organ II` | Jr-106 | `JUNO` |
-| 099 | 017 | ORGAN | `PICCOLO` | Organvave | `ORGAN` |
-| 100 | 017 | ORGAN | `Pipe Organ` | Jr-106 | `JUNO` |
-| 101 | 017 | ORGAN | `QUIET JAZZ` | Organvave | `ORGAN` |
-| 102 | 017 | ORGAN | `Reedy Organ` | Jr-106 | `JUNO` |
-| 103 | 017 | ORGAN | `RHYTHM SOUL` | Organvave | `ORGAN` |
-| 104 | 017 | ORGAN | `SLOW BALLAD` | Organvave | `ORGAN` |
-| 105 | 017 | ORGAN | `SOFT CRUNCH` | Organvave | `ORGAN` |
-| 106 | 017 | ORGAN | `SOLEMN` | Organvave | `ORGAN` |
-| 107 | 017 | ORGAN | `SOUL` | Organvave | `ORGAN` |
-| 108 | 017 | ORGAN | `SPLIT BASS` | Organvave | `ORGAN` |
-| 109 | 017 | ORGAN | `SPLIT JAZZ` | Organvave | `ORGAN` |
-| 110 | 017 | ORGAN | `SPLIT PAD` | Organvave | `ORGAN` |
-| 111 | 017 | ORGAN | `SPLIT SOUL` | Organvave | `ORGAN` |
-| 112 | 017 | ORGAN | `STRING ORGAN` | Organvave | `ORGAN` |
-| 113 | 017 | ORGAN | `STRINGS` | Organvave | `ORGAN` |
-| 114 | 017 | ORGAN | `SUB BASS` | Organvave | `ORGAN` |
-| 115 | 017 | ORGAN | `SWEET` | Organvave | `ORGAN` |
-| 116 | 017 | ORGAN | `SWELL BLUES` | Organvave | `ORGAN` |
-| 117 | 017 | ORGAN | `Synth Organ` | Jr-106 | `JUNO` |
-| 118 | 017 | ORGAN | `TREMOLO` | Organvave | `ORGAN` |
-| 119 | 017 | ORGAN | `TUBE CREAM` | Organvave | `ORGAN` |
-| 120 | 017 | ORGAN | `TUBE PUSH` | Organvave | `ORGAN` |
-| 121 | 017 | ORGAN | `TWANG` | Organvave | `ORGAN` |
-| 122 | 017 | ORGAN | `WARM TUBE` | Organvave | `ORGAN` |
-| 123 | 017 | ORGAN | `WHISPER` | Organvave | `ORGAN` |
-| 124 | 017 | ORGAN | `WHISTLE` | Organvave | `ORGAN` |
-| 125 | 018 | ORGAN | `PERC BRIGHT` | Organvave | `ORGAN` |
-| 126 | 018 | ORGAN | `PERC GOSPEL` | Organvave | `ORGAN` |
-| 127 | 018 | ORGAN | `PERC JAZZ` | Organvave | `ORGAN` |
-| 128 | 018 | ORGAN | `PERC ROCK` | Organvave | `ORGAN` |
-| 129 | 019 | ORGAN | `JON LORD` | Organvave | `ORGAN` |
-| 130 | 019 | ORGAN | `ROCK` | Organvave | `ORGAN` |
-| 131 | 019 | ORGAN | `ROCK 60S` | Organvave | `ORGAN` |
-| 132 | 019 | ORGAN | `ROCK SHOUT` | Organvave | `ORGAN` |
-| 133 | 019 | ORGAN | `SOFT ROCK` | Organvave | `ORGAN` |
-| 134 | 019 | ORGAN | `SPLIT ROCK` | Organvave | `ORGAN` |
-| 135 | 020 | ORGAN | `CHURCH` | Organvave | `ORGAN` |
-| 136 | 020 | ORGAN | `PSALM` | Organvave | `ORGAN` |
-| 137 | 021 | ORGAN | `REED` | Organvave | `ORGAN` |
-| 138 | 022 | ORGAN | `MUSETTE` | Organvave | `ORGAN` |
-| 139 | 025 | GUITAR | `Bass Pluck` | Jr-106 | `JUNO` |
-| 140 | 025 | GUITAR | `Bright Pluck` | Jr-106 | `JUNO` |
-| 141 | 025 | GUITAR | `Dark Pluck` | Jr-106 | `JUNO` |
-| 142 | 025 | GUITAR | `Donald Pluck` | Jr-106 | `JUNO` |
-| 143 | 025 | GUITAR | `Flamenco Guitar` | Jr-106 | `JUNO` |
-| 144 | 025 | GUITAR | `Guitar` | Jr-106 | `JUNO` |
-| 145 | 025 | GUITAR | `GUITAR 1` | DX7 (smk37_open) | `DX7` |
-| 146 | 025 | GUITAR | `GUITAR 2` | DX7 (smk37_open) | `DX7` |
-| 147 | 025 | GUITAR | `GUITAR 3` | DX7 (smk37_open) | `DX7` |
-| 148 | 025 | GUITAR | `GUITAR 4` | DX7 (smk37_open) | `DX7` |
-| 149 | 025 | GUITAR | `GUITAR 5` | DX7 (smk37_open) | `DX7` |
-| 150 | 025 | GUITAR | `GUITAR 6` | DX7 (smk37_open) | `DX7` |
-| 151 | 025 | GUITAR | `GUITAR 7` | DX7 (smk37_open) | `DX7` |
-| 152 | 025 | GUITAR | `GUITAR 8` | DX7 (smk37_open) | `DX7` |
-| 153 | 025 | GUITAR | `Nylon Guitar` | Jr-106 | `JUNO` |
-| 154 | 025 | GUITAR | `Perc Pluck` | Jr-106 | `JUNO` |
-| 155 | 025 | GUITAR | `PLUCK` | Felucca/winampFM | `ANALOG` |
-| 156 | 025 | GUITAR | `Pluck I` | Jr-106 | `JUNO` |
-| 157 | 025 | GUITAR | `Pluck II` | Jr-106 | `JUNO` |
-| 158 | 025 | GUITAR | `Pluck Sweep` | Jr-106 | `JUNO` |
-| 159 | 031 | GUITAR | `DS GUITAR1` | DX7 (smk37_open) | `DX7` |
-| 160 | 031 | GUITAR | `DS GUITAR2` | DX7 (smk37_open) | `DX7` |
-| 161 | 031 | GUITAR | `DS GUITAR3` | DX7 (smk37_open) | `DX7` |
-| 162 | 031 | GUITAR | `DS GUITAR4` | DX7 (smk37_open) | `DX7` |
-| 163 | 031 | GUITAR | `DS GUITAR5` | DX7 (smk37_open) | `DX7` |
-| 164 | 031 | GUITAR | `DS GUITAR6` | DX7 (smk37_open) | `DX7` |
-| 165 | 031 | GUITAR | `DS GUITAR7` | DX7 (smk37_open) | `DX7` |
-| 166 | 031 | GUITAR | `DS GUITAR8` | DX7 (smk37_open) | `DX7` |
-| 167 | 033 | BASS | `Bass 1` | Jr-106 | `JUNO` |
-| 168 | 033 | BASS | `Bass 2` | Jr-106 | `JUNO` |
-| 169 | 033 | BASS | `BASS 3` | DX7 (smk37_open) | `DX7` |
-| 170 | 033 | BASS | `BASS 4` | DX7 (smk37_open) | `DX7` |
-| 171 | 033 | BASS | `BASS 5` | DX7 (smk37_open) | `DX7` |
-| 172 | 033 | BASS | `BASS 6` | DX7 (smk37_open) | `DX7` |
-| 173 | 033 | BASS | `BASS 7` | DX7 (smk37_open) | `DX7` |
-| 174 | 033 | BASS | `BASS 8` | DX7 (smk37_open) | `DX7` |
-| 175 | 033 | BASS | `Bass Clarinet` | Jr-106 | `JUNO` |
-| 176 | 033 | BASS | `Bassoon` | Jr-106 | `JUNO` |
-| 177 | 033 | BASS | `Funk Bass` | Jr-106 | `JUNO` |
-| 178 | 033 | BASS | `Meow Bass` | Jr-106 | `JUNO` |
-| 179 | 033 | BASS | `OW Bass` | Jr-106 | `JUNO` |
-| 180 | 033 | BASS | `Pedal Bass` | Jr-106 | `JUNO` |
-| 181 | 033 | BASS | `SQR BASS` | Felucca/winampFM | `ANALOG` |
-| 182 | 033 | BASS | `String Bass` | Jr-106 | `JUNO` |
-| 183 | 033 | BASS | `Synth Bass` | Jr-106 | `JUNO` |
-| 184 | 033 | BASS | `Synth Bass I` | Jr-106 | `JUNO` |
-| 185 | 033 | BASS | `Synth Bass II` | Jr-106 | `JUNO` |
-| 186 | 033 | BASS | `WAVE BASS` | Felucca/winampFM | `LOFI` |
-| 187 | 033 | BASS | `WOW BASS` | Felucca/winampFM | `VOICE` |
-| 188 | 039 | BASS | `ACID` | Felucca/winampFM | `ANALOG` |
-| 189 | 039 | BASS | `FAT BASS` | Felucca/winampFM | `TRIO` |
-| 190 | 039 | BASS | `SYN BASS1` | DX7 (smk37_open) | `DX7` |
-| 191 | 039 | BASS | `SYN BASS2` | DX7 (smk37_open) | `DX7` |
-| 192 | 039 | BASS | `SYN BASS3` | DX7 (smk37_open) | `DX7` |
-| 193 | 039 | BASS | `SYN BASS4` | DX7 (smk37_open) | `DX7` |
-| 194 | 039 | BASS | `SYN BASS5` | DX7 (smk37_open) | `DX7` |
-| 195 | 039 | BASS | `SYN BASS6` | DX7 (smk37_open) | `DX7` |
-| 196 | 039 | BASS | `SYN BASS7` | DX7 (smk37_open) | `DX7` |
-| 197 | 039 | BASS | `SYN BASS8` | DX7 (smk37_open) | `DX7` |
-| 198 | 041 | STRINGS | `Violin` | Jr-106 | `JUNO` |
-| 199 | 041 | STRINGS | `Violin (high)` | Jr-106 | `JUNO` |
-| 200 | 041 | STRINGS | `Violine` | Jr-106 | `JUNO` |
-| 201 | 043 | STRINGS | `Cello` | Jr-106 | `JUNO` |
-| 202 | 046 | STRINGS | `Pizzicato` | Jr-106 | `JUNO` |
-| 203 | 046 | STRINGS | `Pizzicato 1` | Jr-106 | `JUNO` |
-| 204 | 046 | STRINGS | `Pizzicato 2` | Jr-106 | `JUNO` |
-| 205 | 047 | STRINGS | `Harp` | Jr-106 | `JUNO` |
-| 206 | 047 | STRINGS | `Sharp Reed` | Jr-106 | `JUNO` |
-| 207 | 047 | STRINGS | `Space Harp` | Jr-106 | `JUNO` |
-| 208 | 047 | STRINGS | `Synth Harp` | Jr-106 | `JUNO` |
-| 209 | 048 | STRINGS | `Timpani` | Jr-106 | `JUNO` |
-| 210 | 049 | STRINGS | `Brass & Strings` | Jr-106 | `JUNO` |
-| 211 | 049 | STRINGS | `DRONE STRING` | Felucca/winampFM | `PHYS` |
-| 212 | 049 | STRINGS | `High Strings` | Jr-106 | `JUNO` |
-| 213 | 049 | STRINGS | `Low Dark String` | Jr-106 | `JUNO` |
-| 214 | 049 | STRINGS | `Low Strings` | Jr-106 | `JUNO` |
-| 215 | 049 | STRINGS | `Mid Strings` | Jr-106 | `JUNO` |
-| 216 | 049 | STRINGS | `Moving Strings` | Jr-106 | `JUNO` |
-| 217 | 049 | STRINGS | `Orchestral Pad` | Jr-106 | `JUNO` |
-| 218 | 049 | STRINGS | `PWM STR` | Felucca/winampFM | `ANALOG` |
-| 219 | 049 | STRINGS | `Staccato String` | Jr-106 | `JUNO` |
-| 220 | 049 | STRINGS | `STRING` | Felucca/winampFM | `PHASE` |
-| 221 | 049 | STRINGS | `STRING 1` | DX7 (smk37_open) | `DX7` |
-| 222 | 049 | STRINGS | `STRING 2` | DX7 (smk37_open) | `DX7` |
-| 223 | 049 | STRINGS | `STRING 3` | DX7 (smk37_open) | `DX7` |
-| 224 | 049 | STRINGS | `STRING 4` | DX7 (smk37_open) | `DX7` |
-| 225 | 049 | STRINGS | `STRING 5` | DX7 (smk37_open) | `DX7` |
-| 226 | 049 | STRINGS | `STRING 6` | DX7 (smk37_open) | `DX7` |
-| 227 | 049 | STRINGS | `STRING 7` | DX7 (smk37_open) | `DX7` |
-| 228 | 049 | STRINGS | `STRING 8` | DX7 (smk37_open) | `DX7` |
-| 229 | 049 | STRINGS | `Strings 1` | Jr-106 | `JUNO` |
-| 230 | 049 | STRINGS | `Strings 2` | Jr-106 | `JUNO` |
-| 231 | 049 | STRINGS | `Strings 3` | Jr-106 | `JUNO` |
-| 232 | 049 | STRINGS | `Strings III` | Jr-106 | `JUNO` |
-| 233 | 049 | STRINGS | `Strum` | Jr-106 | `JUNO` |
-| 234 | 053 | STRINGS | `CHIP CHOIR` | Felucca/winampFM | `TRIO` |
-| 235 | 053 | STRINGS | `Choir` | Jr-106 | `JUNO` |
-| 236 | 053 | STRINGS | `CHOIR AAH` | Felucca/winampFM | `VOICE` |
-| 237 | 053 | STRINGS | `VOICE 1` | DX7 (smk37_open) | `DX7` |
-| 238 | 053 | STRINGS | `VOICE 2` | DX7 (smk37_open) | `DX7` |
-| 239 | 053 | STRINGS | `VOICE 3` | DX7 (smk37_open) | `DX7` |
-| 240 | 053 | STRINGS | `VOICE 4` | DX7 (smk37_open) | `DX7` |
-| 241 | 053 | STRINGS | `VOICE 5` | DX7 (smk37_open) | `DX7` |
-| 242 | 053 | STRINGS | `VOICE 6` | DX7 (smk37_open) | `DX7` |
-| 243 | 053 | STRINGS | `VOICE 7` | DX7 (smk37_open) | `DX7` |
-| 244 | 053 | STRINGS | `VOICE 8` | DX7 (smk37_open) | `DX7` |
-| 245 | 053 | STRINGS | `VOX LEAD` | Felucca/winampFM | `VOICE` |
-| 246 | 057 | BRASS | `Piccolo Trumpet` | Jr-106 | `JUNO` |
-| 247 | 057 | BRASS | `Solo Trumpet` | Jr-106 | `JUNO` |
-| 248 | 057 | BRASS | `Trumpet` | Jr-106 | `JUNO` |
-| 249 | 059 | BRASS | `Tuba` | Jr-106 | `JUNO` |
-| 250 | 061 | BRASS | `English Horn` | Jr-106 | `JUNO` |
-| 251 | 061 | BRASS | `Flute / Horn` | Jr-106 | `JUNO` |
-| 252 | 061 | BRASS | `Horn` | Jr-106 | `JUNO` |
-| 253 | 062 | BRASS | `Brass` | Jr-106 | `JUNO` |
-| 254 | 062 | BRASS | `BRASS 1` | DX7 (smk37_open) | `DX7` |
-| 255 | 062 | BRASS | `BRASS 2` | DX7 (smk37_open) | `DX7` |
-| 256 | 062 | BRASS | `BRASS 3` | DX7 (smk37_open) | `DX7` |
-| 257 | 062 | BRASS | `BRASS 4` | DX7 (smk37_open) | `DX7` |
-| 258 | 062 | BRASS | `BRASS 5` | DX7 (smk37_open) | `DX7` |
-| 259 | 062 | BRASS | `BRASS 6` | DX7 (smk37_open) | `DX7` |
-| 260 | 062 | BRASS | `BRASS 7` | DX7 (smk37_open) | `DX7` |
-| 261 | 062 | BRASS | `BRASS 8` | DX7 (smk37_open) | `DX7` |
-| 262 | 062 | BRASS | `Brass Ensemble` | Jr-106 | `JUNO` |
-| 263 | 062 | BRASS | `Brass III` | Jr-106 | `JUNO` |
-| 264 | 062 | BRASS | `Brass Swell` | Jr-106 | `JUNO` |
-| 265 | 062 | BRASS | `Fanfare` | Jr-106 | `JUNO` |
-| 266 | 062 | BRASS | `Fanfare Brass` | Jr-106 | `JUNO` |
-| 267 | 062 | BRASS | `High Brass` | Jr-106 | `JUNO` |
-| 268 | 062 | BRASS | `Mellow Legato B` | Jr-106 | `JUNO` |
-| 269 | 062 | BRASS | `Phase Brass` | Jr-106 | `JUNO` |
-| 270 | 062 | BRASS | `Synth Brass` | Jr-106 | `JUNO` |
-| 271 | 062 | BRASS | `Wah Brass` | Jr-106 | `JUNO` |
-| 272 | 066 | REED/PIPE | `SAX` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
-| 273 | 069 | REED/PIPE | `Oboe` | Jr-106 | `JUNO` |
-| 274 | 072 | REED/PIPE | `Clarinet` | Jr-106 | `JUNO` |
-| 275 | 074 | REED/PIPE | `FLUTE` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
-| 276 | 074 | REED/PIPE | `Flutes` | Jr-106 | `JUNO` |
-| 277 | 082 | SYN LEAD | `Accordion` | Jr-106 | `JUNO` |
-| 278 | 082 | SYN LEAD | `ARP 8BIT` | Felucca/winampFM | `LOFI` |
-| 279 | 082 | SYN LEAD | `ARP LEAD` | Felucca/winampFM | `TRIO` |
-| 280 | 082 | SYN LEAD | `B-3` | Jr-106 | `JUNO` |
-| 281 | 082 | SYN LEAD | `B-3 #2` | Jr-106 | `JUNO` |
-| 282 | 082 | SYN LEAD | `BDWHOCARES` | DX7 (smk37_open) | `DX7` |
-| 283 | 082 | SYN LEAD | `BI   BEN` | DX7 (smk37_open) | `DX7` |
-| 284 | 082 | SYN LEAD | `Blip Lead` | Jr-106 | `JUNO` |
-| 285 | 082 | SYN LEAD | `Blizzard` | Jr-106 | `JUNO` |
-| 286 | 082 | SYN LEAD | `BOWED METAL` | Felucca/winampFM | `PHYS` |
-| 287 | 082 | SYN LEAD | `BOWOAN` | DX7 (smk37_open) | `DX7` |
-| 288 | 082 | SYN LEAD | `C-3` | Jr-106 | `JUNO` |
-| 289 | 082 | SYN LEAD | `Caverns` | Jr-106 | `JUNO` |
-| 290 | 082 | SYN LEAD | `Chopper Chord` | Jr-106 | `JUNO` |
-| 291 | 082 | SYN LEAD | `Chorus Funk` | Jr-106 | `JUNO` |
-| 292 | 082 | SYN LEAD | `Chunky Chorus` | Jr-106 | `JUNO` |
-| 293 | 082 | SYN LEAD | `Contact Wah` | Jr-106 | `JUNO` |
-| 294 | 082 | SYN LEAD | `Dark Ensemble` | Jr-106 | `JUNO` |
-| 295 | 082 | SYN LEAD | `Duke Lead` | Jr-106 | `JUNO` |
-| 296 | 082 | SYN LEAD | `Dust Storm` | Jr-106 | `JUNO` |
-| 297 | 082 | SYN LEAD | `Effect Sound 1` | Jr-106 | `JUNO` |
-| 298 | 082 | SYN LEAD | `Effect Sound 2` | Jr-106 | `JUNO` |
-| 299 | 082 | SYN LEAD | `Effect Sound 3` | Jr-106 | `JUNO` |
-| 300 | 082 | SYN LEAD | `Ethereal` | Jr-106 | `JUNO` |
-| 301 | 082 | SYN LEAD | `Forbidden Plane` | Jr-106 | `JUNO` |
-| 302 | 082 | SYN LEAD | `Froggy` | Jr-106 | `JUNO` |
-| 303 | 082 | SYN LEAD | `Funk` | Jr-106 | `JUNO` |
-| 304 | 082 | SYN LEAD | `Funky I` | Jr-106 | `JUNO` |
-| 305 | 082 | SYN LEAD | `Funky II` | Jr-106 | `JUNO` |
-| 306 | 082 | SYN LEAD | `Funky III` | Jr-106 | `JUNO` |
-| 307 | 082 | SYN LEAD | `Funny Cat` | Jr-106 | `JUNO` |
-| 308 | 082 | SYN LEAD | `FX Rise 1` | Jr-106 | `JUNO` |
-| 309 | 082 | SYN LEAD | `FX Rise 2` | Jr-106 | `JUNO` |
-| 310 | 082 | SYN LEAD | `Glassy Wah` | Jr-106 | `JUNO` |
-| 311 | 082 | SYN LEAD | `Going Up` | Jr-106 | `JUNO` |
-| 312 | 082 | SYN LEAD | `Hammer Lead` | Jr-106 | `JUNO` |
-| 313 | 082 | SYN LEAD | `Hand Claps` | Jr-106 | `JUNO` |
-| 314 | 082 | SYN LEAD | `Harmonica` | Jr-106 | `JUNO` |
-| 315 | 082 | SYN LEAD | `Init` | Jr-106 | `JUNO` |
-| 316 | 082 | SYN LEAD | `Lead I` | Jr-106 | `JUNO` |
-| 317 | 082 | SYN LEAD | `Lead II` | Jr-106 | `JUNO` |
-| 318 | 082 | SYN LEAD | `Lead III` | Jr-106 | `JUNO` |
-| 319 | 082 | SYN LEAD | `Lunar Landers` | Jr-106 | `JUNO` |
-| 320 | 082 | SYN LEAD | `Lute` | Jr-106 | `JUNO` |
-| 321 | 082 | SYN LEAD | `Martian Chord` | Jr-106 | `JUNO` |
-| 322 | 082 | SYN LEAD | `Melodic Taps` | Jr-106 | `JUNO` |
-| 323 | 082 | SYN LEAD | `MONO M` | DX7 (smk37_open) | `DX7` |
-| 324 | 082 | SYN LEAD | `MONO Z` | DX7 (smk37_open) | `DX7` |
-| 325 | 082 | SYN LEAD | `Mysterious Inve` | Jr-106 | `JUNO` |
-| 326 | 082 | SYN LEAD | `Neg Lead` | Jr-106 | `JUNO` |
-| 327 | 082 | SYN LEAD | `Owgan` | Jr-106 | `JUNO` |
-| 328 | 082 | SYN LEAD | `Perc Sound 1` | Jr-106 | `JUNO` |
-| 329 | 082 | SYN LEAD | `Perc Sound 2` | Jr-106 | `JUNO` |
-| 330 | 082 | SYN LEAD | `Phase Combo` | Jr-106 | `JUNO` |
-| 331 | 082 | SYN LEAD | `Phase Ensemble` | Jr-106 | `JUNO` |
-| 332 | 082 | SYN LEAD | `Popcorn` | Jr-106 | `JUNO` |
-| 333 | 082 | SYN LEAD | `PULSE LD` | Felucca/winampFM | `LOFI` |
-| 334 | 082 | SYN LEAD | `PWM Chorus` | Jr-106 | `JUNO` |
-| 335 | 082 | SYN LEAD | `RAVE` | Felucca/winampFM | `ANALOG` |
-| 336 | 082 | SYN LEAD | `Recorder` | Jr-106 | `JUNO` |
-| 337 | 082 | SYN LEAD | `Reed 1` | Jr-106 | `JUNO` |
-| 338 | 082 | SYN LEAD | `Reed 2` | Jr-106 | `JUNO` |
-| 339 | 082 | SYN LEAD | `Reed 3` | Jr-106 | `JUNO` |
-| 340 | 082 | SYN LEAD | `Repeater` | Jr-106 | `JUNO` |
-| 341 | 082 | SYN LEAD | `RESO` | Felucca/winampFM | `PHASE` |
-| 342 | 082 | SYN LEAD | `Resonance Funk` | Jr-106 | `JUNO` |
-| 343 | 082 | SYN LEAD | `Resonant Rise` | Jr-106 | `JUNO` |
-| 344 | 082 | SYN LEAD | `Rocket Men` | Jr-106 | `JUNO` |
-| 345 | 082 | SYN LEAD | `Rolling Wah` | Jr-106 | `JUNO` |
-| 346 | 082 | SYN LEAD | `SAW EM UP` | DX7 (smk37_open) | `DX7` |
-| 347 | 082 | SYN LEAD | `SAW EM UP2` | DX7 (smk37_open) | `DX7` |
-| 348 | 082 | SYN LEAD | `SAW EM UP3` | DX7 (smk37_open) | `DX7` |
-| 349 | 082 | SYN LEAD | `SAW LEAD` | Felucca/winampFM | `ANALOG` |
-| 350 | 082 | SYN LEAD | `Shaker` | Jr-106 | `JUNO` |
-| 351 | 082 | SYN LEAD | `SINE KEY` | Felucca/winampFM | `ANALOG` |
-| 352 | 082 | SYN LEAD | `Squonk` | Jr-106 | `JUNO` |
-| 353 | 082 | SYN LEAD | `STEP LEAD` | Felucca/winampFM | `LOFI` |
-| 354 | 082 | SYN LEAD | `Sustainer` | Jr-106 | `JUNO` |
-| 355 | 082 | SYN LEAD | `SYN LEAD 1` | DX7 (smk37_open) | `DX7` |
-| 356 | 082 | SYN LEAD | `SYN LEAD 2` | DX7 (smk37_open) | `DX7` |
-| 357 | 082 | SYN LEAD | `SYN LEAD 3` | DX7 (smk37_open) | `DX7` |
-| 358 | 082 | SYN LEAD | `SYN LEAD 4` | DX7 (smk37_open) | `DX7` |
-| 359 | 082 | SYN LEAD | `SYN LEAD 5` | DX7 (smk37_open) | `DX7` |
-| 360 | 082 | SYN LEAD | `SYN LEAD 6` | DX7 (smk37_open) | `DX7` |
-| 361 | 082 | SYN LEAD | `SYN LEAD 7` | DX7 (smk37_open) | `DX7` |
-| 362 | 082 | SYN LEAD | `SYN LEAD 8` | DX7 (smk37_open) | `DX7` |
-| 363 | 082 | SYN LEAD | `SYNC LEAD` | Felucca/winampFM | `TRIO` |
-| 364 | 082 | SYN LEAD | `The Surge` | Jr-106 | `JUNO` |
-| 365 | 082 | SYN LEAD | `Thud Wah` | Jr-106 | `JUNO` |
-| 366 | 082 | SYN LEAD | `Thunder` | Jr-106 | `JUNO` |
-| 367 | 082 | SYN LEAD | `TIMBALI` | DX7 (smk37_open) | `DX7` |
-| 368 | 082 | SYN LEAD | `TORIMTORA2` | DX7 (smk37_open) | `DX7` |
-| 369 | 082 | SYN LEAD | `UFO` | Jr-106 | `JUNO` |
-| 370 | 082 | SYN LEAD | `Vulcan Turbos` | Jr-106 | `JUNO` |
-| 371 | 082 | SYN LEAD | `Wah Release` | Jr-106 | `JUNO` |
-| 372 | 082 | SYN LEAD | `WAVE LEAD` | Felucca/winampFM | `LOFI` |
-| 373 | 082 | SYN LEAD | `WIRE` | Felucca/winampFM | `PHASE` |
-| 374 | 083 | SYN LEAD | `Calliope` | Jr-106 | `JUNO` |
-| 375 | 089 | SYN PAD | `CLOUD PAD` | Felucca/winampFM | `GRAIN` |
-| 376 | 089 | SYN PAD | `FROZEN` | Felucca/winampFM | `GRAIN` |
-| 377 | 089 | SYN PAD | `SOFT PAD` | Felucca/winampFM | `ANALOG` |
-| 378 | 089 | SYN PAD | `SYN PAD 1` | DX7 (smk37_open) | `DX7` |
-| 379 | 089 | SYN PAD | `SYN PAD 2` | DX7 (smk37_open) | `DX7` |
-| 380 | 089 | SYN PAD | `SYN PAD 3` | DX7 (smk37_open) | `DX7` |
-| 381 | 089 | SYN PAD | `SYN PAD 4` | DX7 (smk37_open) | `DX7` |
-| 382 | 089 | SYN PAD | `SYN PAD 5` | DX7 (smk37_open) | `DX7` |
-| 383 | 089 | SYN PAD | `SYN PAD 6` | DX7 (smk37_open) | `DX7` |
-| 384 | 089 | SYN PAD | `SYN PAD 7` | DX7 (smk37_open) | `DX7` |
-| 385 | 089 | SYN PAD | `SYN PAD 8` | DX7 (smk37_open) | `DX7` |
-| 386 | 089 | SYN PAD | `Synth Pad` | Jr-106 | `JUNO` |
-| 387 | 096 | SYN PAD | `Auto Noise Swee` | Jr-106 | `JUNO` |
-| 388 | 096 | SYN PAD | `FX Sweep` | Jr-106 | `JUNO` |
-| 389 | 096 | SYN PAD | `FX Sweep 1` | Jr-106 | `JUNO` |
-| 390 | 096 | SYN PAD | `Mellow Sweep` | Jr-106 | `JUNO` |
-| 391 | 096 | SYN PAD | `Noise Sweep` | Jr-106 | `JUNO` |
-| 392 | 096 | SYN PAD | `Noise Sweep 2` | Jr-106 | `JUNO` |
-| 393 | 096 | SYN PAD | `Slow Sweep` | Jr-106 | `JUNO` |
-| 394 | 096 | SYN PAD | `Space Sweep` | Jr-106 | `JUNO` |
-| 395 | 096 | SYN PAD | `Sweep I` | Jr-106 | `JUNO` |
-| 396 | 096 | SYN PAD | `Sweep II` | Jr-106 | `JUNO` |
-| 397 | 096 | SYN PAD | `Sweet Sweep` | Jr-106 | `JUNO` |
-| 398 | 100 | SYN FX | `ECHO` | DX7 (smk37_open) | `DX7` |
-| 399 | 100 | SYN FX | `GLITCH` | Felucca/winampFM | `GRAIN` |
-| 400 | 100 | SYN FX | `SHIMMER` | Felucca/winampFM | `GRAIN` |
-| 401 | 100 | SYN FX | `Space Sound 1` | Jr-106 | `JUNO` |
-| 402 | 100 | SYN FX | `Space Sound 2` | Jr-106 | `JUNO` |
-| 403 | 100 | SYN FX | `Space Sound 3` | Jr-106 | `JUNO` |
-| 404 | 100 | SYN FX | `Space Swell` | Jr-106 | `JUNO` |
-| 405 | 108 | ETHNIC | `Koto` | Jr-106 | `JUNO` |
-| 406 | 112 | ETHNIC | `TIBET` | DX7 (smk37_open) | `DX7` |
-| 407 | 115 | PERC/DRUMS | `STEEL DRUM` | DX7 (smk37_open) | `DX7` |
-| 408 | 115 | PERC/DRUMS | `Steel Drums` | Jr-106 | `JUNO` |
-| 409 | 116 | PERC/DRUMS | `BLOCK` | DX7 (smk37_open) | `DX7` |
-| 410 | 118 | PERC/DRUMS | `CONGA` | DX7 (smk37_open) | `DX7` |
-| 411 | 118 | PERC/DRUMS | `COWBELL` | DX7 (smk37_open) | `DX7` |
-| 412 | 118 | PERC/DRUMS | `Drum Booms` | Jr-106 | `JUNO` |
-| 413 | 118 | PERC/DRUMS | `FINGERCYM` | DX7 (smk37_open) | `DX7` |
-| 414 | 118 | PERC/DRUMS | `HAND DRUM` | Felucca/winampFM | `PHYS` |
-| 415 | 118 | PERC/DRUMS | `LOG DRUM` | DX7 (smk37_open) | `DX7` |
-| 416 | 118 | PERC/DRUMS | `Snare Drum` | Jr-106 | `JUNO` |
-| 417 | 118 | PERC/DRUMS | `Synth Drum` | Jr-106 | `JUNO` |
-| 418 | 118 | PERC/DRUMS | `TAMBOURINE` | DX7 (smk37_open) | `DX7` |
-| 419 | 118 | PERC/DRUMS | `Tom Toms` | Jr-106 | `JUNO` |
-| 420 | 118 | PERC/DRUMS | `Tomita` | Jr-106 | `JUNO` |
-| 421 | 118 | PERC/DRUMS | `TOMS` | Felucca/winampFM | `PHYS` |
-| 422 | 122 | SFX | `Wind` | Jr-106 | `JUNO` |
-| 423 | 122 | SFX | `WOODWIND 1` | DX7 (smk37_open) | `DX7` |
-| 424 | 122 | SFX | `WOODWIND 2` | DX7 (smk37_open) | `DX7` |
-| 425 | 122 | SFX | `WOODWIND 3` | DX7 (smk37_open) | `DX7` |
-| 426 | 122 | SFX | `WOODWIND 4` | DX7 (smk37_open) | `DX7` |
-| 427 | 122 | SFX | `WOODWIND 5` | DX7 (smk37_open) | `DX7` |
-| 428 | 122 | SFX | `WOODWIND 6` | DX7 (smk37_open) | `DX7` |
-| 429 | 122 | SFX | `WOODWIND 7` | DX7 (smk37_open) | `DX7` |
-| 430 | 122 | SFX | `WOODWIND 8` | DX7 (smk37_open) | `DX7` |
-| 431 | 123 | SFX | `Surf` | Jr-106 | `JUNO` |
-| 432 | 123 | SFX | `Surf's Up` | Jr-106 | `JUNO` |
-| 433 | 123 | SFX | `WAVES` | DX7 (smk37_open) | `DX7` |
-| 434 | 126 | SFX | `Helicopter` | Jr-106 | `JUNO` |
-| 435 | 128 | SFX | `ARCADE` | Felucca/winampFM | `NOISE` |
-| 436 | 128 | SFX | `DESCENT` | DX7 (smk37_open) | `DX7` |
-| 437 | 128 | SFX | `METAL` | Felucca/winampFM | `NOISE` |
-| 438 | 128 | SFX | `RAIN` | Felucca/winampFM | `NOISE` |
-| 439 | 128 | SFX | `SCRCH` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
-| 440 | 128 | SFX | `WHAT IF` | DX7 (smk37_open) | `DX7` |
-| 441 | 129 | PERC/DRUMS | `BRUSHES` | DX7 (smk37_open) | `DX7` |
-| 442 | 129 | PERC/DRUMS | `DEEP KIT` | Felucca/winampFM | `DRUM` |
-| 443 | 129 | PERC/DRUMS | `PERC KIT` | Felucca/winampFM | `DRUM` |
-| 444 | 129 | PERC/DRUMS | `PERCUSSION` | DX7 (smk37_open) | `DX7` |
-| 445 | 129 | PERC/DRUMS | `TIGHT KIT` | Felucca/winampFM | `DRUM` |
-| 446â€“477 | 130 | USER | `U01`â€“`U32` | User Flash | `Any` |
+| 051 | 015 | CHROMATIC | `Space Chimes` | Jr-106 | `JUNO` |
+| 052 | 015 | CHROMATIC | `TUB BELLS` | DX7 (smk37_open) | `DX7` |
+| 053 | 016 | CHROMATIC | `KALIMBA` | DX7 (smk37_open) | `DX7` |
+| 054 | 017 | ORGAN | `BALLAD` | Organvave | `ORGAN` |
+| 055 | 017 | ORGAN | `BLUES` | Organvave | `ORGAN` |
+| 056 | 017 | ORGAN | `BRASS HORN` | Organvave | `ORGAN` |
+| 057 | 017 | ORGAN | `Brassy Organ` | Jr-106 | `JUNO` |
+| 058 | 017 | ORGAN | `BRIGHT` | Organvave | `ORGAN` |
+| 059 | 017 | ORGAN | `CATHEDRAL` | Organvave | `ORGAN` |
+| 060 | 017 | ORGAN | `Combo Organ` | Jr-106 | `JUNO` |
+| 061 | 017 | ORGAN | `Combo Organ I` | Jr-106 | `JUNO` |
+| 062 | 017 | ORGAN | `Combo Organ II` | Jr-106 | `JUNO` |
+| 063 | 017 | ORGAN | `Combo Organ III` | Jr-106 | `JUNO` |
+| 064 | 017 | ORGAN | `DIRTY BLUES` | Organvave | `ORGAN` |
+| 065 | 017 | ORGAN | `Drawbar Organ` | Jr-106 | `JUNO` |
+| 066 | 017 | ORGAN | `ECHO SWELL` | Organvave | `ORGAN` |
+| 067 | 017 | ORGAN | `EDGY LEAD` | Organvave | `ORGAN` |
+| 068 | 017 | ORGAN | `Frontier Organ` | Jr-106 | `JUNO` |
+| 069 | 017 | ORGAN | `FULL ORGAN` | Organvave | `ORGAN` |
+| 070 | 017 | ORGAN | `FUZZ ORGAN` | Organvave | `ORGAN` |
+| 071 | 017 | ORGAN | `GOSPEL` | Organvave | `ORGAN` |
+| 072 | 017 | ORGAN | `HALL WASH` | Organvave | `ORGAN` |
+| 073 | 017 | ORGAN | `JAZZ B3` | Organvave | `ORGAN` |
+| 074 | 017 | ORGAN | `JAZZ WALK` | Organvave | `ORGAN` |
+| 075 | 017 | ORGAN | `LATIN BOSS` | Organvave | `ORGAN` |
+| 076 | 017 | ORGAN | `MR. GARNER` | Organvave | `ORGAN` |
+| 077 | 017 | ORGAN | `ORGAN` | Felucca/winampFM | `PHASE` |
+| 078 | 017 | ORGAN | `Organ 1` | Jr-106 | `JUNO` |
+| 079 | 017 | ORGAN | `Organ 2` | Jr-106 | `JUNO` |
+| 080 | 017 | ORGAN | `Organ 3` | Jr-106 | `JUNO` |
+| 081 | 017 | ORGAN | `ORGAN 4` | DX7 (smk37_open) | `DX7` |
+| 082 | 017 | ORGAN | `ORGAN 5` | DX7 (smk37_open) | `DX7` |
+| 083 | 017 | ORGAN | `ORGAN 6` | DX7 (smk37_open) | `DX7` |
+| 084 | 017 | ORGAN | `ORGAN 7` | DX7 (smk37_open) | `DX7` |
+| 085 | 017 | ORGAN | `ORGAN 8` | DX7 (smk37_open) | `DX7` |
+| 086 | 017 | ORGAN | `Organ I` | Jr-106 | `JUNO` |
+| 087 | 017 | ORGAN | `Organ II` | Jr-106 | `JUNO` |
+| 088 | 017 | ORGAN | `PICCOLO` | Organvave | `ORGAN` |
+| 089 | 017 | ORGAN | `Pipe Organ` | Jr-106 | `JUNO` |
+| 090 | 017 | ORGAN | `Reedy Organ` | Jr-106 | `JUNO` |
+| 091 | 017 | ORGAN | `RHYTHM SOUL` | Organvave | `ORGAN` |
+| 092 | 017 | ORGAN | `SLOW BALLAD` | Organvave | `ORGAN` |
+| 093 | 017 | ORGAN | `SOLEMN` | Organvave | `ORGAN` |
+| 094 | 017 | ORGAN | `SOUL` | Organvave | `ORGAN` |
+| 095 | 017 | ORGAN | `SPLIT BASS` | Organvave | `ORGAN` |
+| 096 | 017 | ORGAN | `SPLIT JAZZ` | Organvave | `ORGAN` |
+| 097 | 017 | ORGAN | `SPLIT PAD` | Organvave | `ORGAN` |
+| 098 | 017 | ORGAN | `SPLIT SOUL` | Organvave | `ORGAN` |
+| 099 | 017 | ORGAN | `STRING ORGAN` | Organvave | `ORGAN` |
+| 100 | 017 | ORGAN | `SUB BASS` | Organvave | `ORGAN` |
+| 101 | 017 | ORGAN | `SWEET` | Organvave | `ORGAN` |
+| 102 | 017 | ORGAN | `Synth Organ` | Jr-106 | `JUNO` |
+| 103 | 017 | ORGAN | `TREMOLO` | Organvave | `ORGAN` |
+| 104 | 017 | ORGAN | `TWANG` | Organvave | `ORGAN` |
+| 105 | 017 | ORGAN | `WARM TUBE` | Organvave | `ORGAN` |
+| 106 | 017 | ORGAN | `WHISPER` | Organvave | `ORGAN` |
+| 107 | 017 | ORGAN | `WHISTLE` | Organvave | `ORGAN` |
+| 108 | 018 | ORGAN | `PERC BRIGHT` | Organvave | `ORGAN` |
+| 109 | 018 | ORGAN | `PERC GOSPEL` | Organvave | `ORGAN` |
+| 110 | 018 | ORGAN | `PERC JAZZ` | Organvave | `ORGAN` |
+| 111 | 019 | ORGAN | `ROCK` | Organvave | `ORGAN` |
+| 112 | 019 | ORGAN | `SOFT ROCK` | Organvave | `ORGAN` |
+| 113 | 019 | ORGAN | `SPLIT ROCK` | Organvave | `ORGAN` |
+| 114 | 020 | ORGAN | `PSALM` | Organvave | `ORGAN` |
+| 115 | 021 | ORGAN | `REED` | Organvave | `ORGAN` |
+| 116 | 022 | ORGAN | `MUSETTE` | Organvave | `ORGAN` |
+| 117 | 025 | GUITAR | `Bass Pluck` | Jr-106 | `JUNO` |
+| 118 | 025 | GUITAR | `Bright Pluck` | Jr-106 | `JUNO` |
+| 119 | 025 | GUITAR | `Dark Pluck` | Jr-106 | `JUNO` |
+| 120 | 025 | GUITAR | `Donald Pluck` | Jr-106 | `JUNO` |
+| 121 | 025 | GUITAR | `Flamenco Guitar` | Jr-106 | `JUNO` |
+| 122 | 025 | GUITAR | `Guitar` | Jr-106 | `JUNO` |
+| 123 | 025 | GUITAR | `GUITAR 1` | DX7 (smk37_open) | `DX7` |
+| 124 | 025 | GUITAR | `GUITAR 2` | DX7 (smk37_open) | `DX7` |
+| 125 | 025 | GUITAR | `GUITAR 3` | DX7 (smk37_open) | `DX7` |
+| 126 | 025 | GUITAR | `GUITAR 4` | DX7 (smk37_open) | `DX7` |
+| 127 | 025 | GUITAR | `GUITAR 5` | DX7 (smk37_open) | `DX7` |
+| 128 | 025 | GUITAR | `GUITAR 6` | DX7 (smk37_open) | `DX7` |
+| 129 | 025 | GUITAR | `GUITAR 7` | DX7 (smk37_open) | `DX7` |
+| 130 | 025 | GUITAR | `GUITAR 8` | DX7 (smk37_open) | `DX7` |
+| 131 | 025 | GUITAR | `Nylon Guitar` | Jr-106 | `JUNO` |
+| 132 | 025 | GUITAR | `Perc Pluck` | Jr-106 | `JUNO` |
+| 133 | 025 | GUITAR | `PLUCK` | Felucca/winampFM | `ANALOG` |
+| 134 | 025 | GUITAR | `Pluck I` | Jr-106 | `JUNO` |
+| 135 | 025 | GUITAR | `Pluck II` | Jr-106 | `JUNO` |
+| 136 | 025 | GUITAR | `Pluck Sweep` | Jr-106 | `JUNO` |
+| 137 | 031 | GUITAR | `DS GUITAR1` | DX7 (smk37_open) | `DX7` |
+| 138 | 031 | GUITAR | `DS GUITAR2` | DX7 (smk37_open) | `DX7` |
+| 139 | 031 | GUITAR | `DS GUITAR3` | DX7 (smk37_open) | `DX7` |
+| 140 | 031 | GUITAR | `DS GUITAR4` | DX7 (smk37_open) | `DX7` |
+| 141 | 031 | GUITAR | `DS GUITAR5` | DX7 (smk37_open) | `DX7` |
+| 142 | 031 | GUITAR | `DS GUITAR6` | DX7 (smk37_open) | `DX7` |
+| 143 | 031 | GUITAR | `DS GUITAR7` | DX7 (smk37_open) | `DX7` |
+| 144 | 033 | BASS | `Bass 1` | Jr-106 | `JUNO` |
+| 145 | 033 | BASS | `Bass 2` | Jr-106 | `JUNO` |
+| 146 | 033 | BASS | `BASS 3` | DX7 (smk37_open) | `DX7` |
+| 147 | 033 | BASS | `BASS 4` | DX7 (smk37_open) | `DX7` |
+| 148 | 033 | BASS | `BASS 5` | DX7 (smk37_open) | `DX7` |
+| 149 | 033 | BASS | `BASS 6` | DX7 (smk37_open) | `DX7` |
+| 150 | 033 | BASS | `BASS 7` | DX7 (smk37_open) | `DX7` |
+| 151 | 033 | BASS | `BASS 8` | DX7 (smk37_open) | `DX7` |
+| 152 | 033 | BASS | `Bass Clarinet` | Jr-106 | `JUNO` |
+| 153 | 033 | BASS | `Bassoon` | Jr-106 | `JUNO` |
+| 154 | 033 | BASS | `Funk Bass` | Jr-106 | `JUNO` |
+| 155 | 033 | BASS | `Meow Bass` | Jr-106 | `JUNO` |
+| 156 | 033 | BASS | `OW Bass` | Jr-106 | `JUNO` |
+| 157 | 033 | BASS | `Pedal Bass` | Jr-106 | `JUNO` |
+| 158 | 033 | BASS | `SQR BASS` | Felucca/winampFM | `ANALOG` |
+| 159 | 033 | BASS | `String Bass` | Jr-106 | `JUNO` |
+| 160 | 033 | BASS | `Synth Bass` | Jr-106 | `JUNO` |
+| 161 | 033 | BASS | `Synth Bass I` | Jr-106 | `JUNO` |
+| 162 | 033 | BASS | `Synth Bass II` | Jr-106 | `JUNO` |
+| 163 | 033 | BASS | `WAVE BASS` | Felucca/winampFM | `LOFI` |
+| 164 | 033 | BASS | `WOW BASS` | Felucca/winampFM | `VOICE` |
+| 165 | 039 | BASS | `ACID` | Felucca/winampFM | `ANALOG` |
+| 166 | 039 | BASS | `FAT BASS` | Felucca/winampFM | `TRIO` |
+| 167 | 039 | BASS | `SYN BASS1` | DX7 (smk37_open) | `DX7` |
+| 168 | 039 | BASS | `SYN BASS2` | DX7 (smk37_open) | `DX7` |
+| 169 | 039 | BASS | `SYN BASS3` | DX7 (smk37_open) | `DX7` |
+| 170 | 039 | BASS | `SYN BASS4` | DX7 (smk37_open) | `DX7` |
+| 171 | 039 | BASS | `SYN BASS5` | DX7 (smk37_open) | `DX7` |
+| 172 | 039 | BASS | `SYN BASS6` | DX7 (smk37_open) | `DX7` |
+| 173 | 039 | BASS | `SYN BASS7` | DX7 (smk37_open) | `DX7` |
+| 174 | 039 | BASS | `SYN BASS8` | DX7 (smk37_open) | `DX7` |
+| 175 | 041 | STRINGS | `Violin` | Jr-106 | `JUNO` |
+| 176 | 041 | STRINGS | `Violin (high)` | Jr-106 | `JUNO` |
+| 177 | 041 | STRINGS | `Violine` | Jr-106 | `JUNO` |
+| 178 | 046 | STRINGS | `Pizzicato` | Jr-106 | `JUNO` |
+| 179 | 046 | STRINGS | `Pizzicato 1` | Jr-106 | `JUNO` |
+| 180 | 046 | STRINGS | `Pizzicato 2` | Jr-106 | `JUNO` |
+| 181 | 047 | STRINGS | `Harp` | Jr-106 | `JUNO` |
+| 182 | 047 | STRINGS | `Sharp Reed` | Jr-106 | `JUNO` |
+| 183 | 047 | STRINGS | `Space Harp` | Jr-106 | `JUNO` |
+| 184 | 047 | STRINGS | `Synth Harp` | Jr-106 | `JUNO` |
+| 185 | 048 | STRINGS | `Timpani` | Jr-106 | `JUNO` |
+| 186 | 049 | STRINGS | `Brass & Strings` | Jr-106 | `JUNO` |
+| 187 | 049 | STRINGS | `DRONE STRING` | Felucca/winampFM | `PHYS` |
+| 188 | 049 | STRINGS | `High Strings` | Jr-106 | `JUNO` |
+| 189 | 049 | STRINGS | `Low Dark String` | Jr-106 | `JUNO` |
+| 190 | 049 | STRINGS | `Low Strings` | Jr-106 | `JUNO` |
+| 191 | 049 | STRINGS | `Mid Strings` | Jr-106 | `JUNO` |
+| 192 | 049 | STRINGS | `Moving Strings` | Jr-106 | `JUNO` |
+| 193 | 049 | STRINGS | `Orchestral Pad` | Jr-106 | `JUNO` |
+| 194 | 049 | STRINGS | `PWM STR` | Felucca/winampFM | `ANALOG` |
+| 195 | 049 | STRINGS | `Staccato String` | Jr-106 | `JUNO` |
+| 196 | 049 | STRINGS | `STRING` | Felucca/winampFM | `PHASE` |
+| 197 | 049 | STRINGS | `STRING 1` | DX7 (smk37_open) | `DX7` |
+| 198 | 049 | STRINGS | `STRING 2` | DX7 (smk37_open) | `DX7` |
+| 199 | 049 | STRINGS | `STRING 3` | DX7 (smk37_open) | `DX7` |
+| 200 | 049 | STRINGS | `STRING 4` | DX7 (smk37_open) | `DX7` |
+| 201 | 049 | STRINGS | `STRING 5` | DX7 (smk37_open) | `DX7` |
+| 202 | 049 | STRINGS | `STRING 6` | DX7 (smk37_open) | `DX7` |
+| 203 | 049 | STRINGS | `STRING 7` | DX7 (smk37_open) | `DX7` |
+| 204 | 049 | STRINGS | `STRING 8` | DX7 (smk37_open) | `DX7` |
+| 205 | 049 | STRINGS | `Strings` | Jr-106 | `JUNO` |
+| 206 | 049 | STRINGS | `Strings 1` | Jr-106 | `JUNO` |
+| 207 | 049 | STRINGS | `Strings 2` | Jr-106 | `JUNO` |
+| 208 | 049 | STRINGS | `Strings 3` | Jr-106 | `JUNO` |
+| 209 | 049 | STRINGS | `Strings III` | Jr-106 | `JUNO` |
+| 210 | 049 | STRINGS | `Strum` | Jr-106 | `JUNO` |
+| 211 | 053 | STRINGS | `CHIP CHOIR` | Felucca/winampFM | `TRIO` |
+| 212 | 053 | STRINGS | `Choir` | Jr-106 | `JUNO` |
+| 213 | 053 | STRINGS | `CHOIR AAH` | Felucca/winampFM | `VOICE` |
+| 214 | 053 | STRINGS | `VOICE 1` | DX7 (smk37_open) | `DX7` |
+| 215 | 053 | STRINGS | `VOICE 2` | DX7 (smk37_open) | `DX7` |
+| 216 | 053 | STRINGS | `VOICE 3` | DX7 (smk37_open) | `DX7` |
+| 217 | 053 | STRINGS | `VOICE 4` | DX7 (smk37_open) | `DX7` |
+| 218 | 053 | STRINGS | `VOICE 5` | DX7 (smk37_open) | `DX7` |
+| 219 | 053 | STRINGS | `VOICE 6` | DX7 (smk37_open) | `DX7` |
+| 220 | 053 | STRINGS | `VOICE 7` | DX7 (smk37_open) | `DX7` |
+| 221 | 053 | STRINGS | `VOICE 8` | DX7 (smk37_open) | `DX7` |
+| 222 | 053 | STRINGS | `VOX LEAD` | Felucca/winampFM | `VOICE` |
+| 223 | 057 | BRASS | `Piccolo Trumpet` | Jr-106 | `JUNO` |
+| 224 | 057 | BRASS | `Solo Trumpet` | Jr-106 | `JUNO` |
+| 225 | 057 | BRASS | `Trumpet` | Jr-106 | `JUNO` |
+| 226 | 059 | BRASS | `Tuba` | Jr-106 | `JUNO` |
+| 227 | 061 | BRASS | `English Horn` | Jr-106 | `JUNO` |
+| 228 | 061 | BRASS | `Flute / Horn` | Jr-106 | `JUNO` |
+| 229 | 061 | BRASS | `Horn` | Jr-106 | `JUNO` |
+| 230 | 062 | BRASS | `Brass` | Jr-106 | `JUNO` |
+| 231 | 062 | BRASS | `BRASS 1` | DX7 (smk37_open) | `DX7` |
+| 232 | 062 | BRASS | `BRASS 2` | DX7 (smk37_open) | `DX7` |
+| 233 | 062 | BRASS | `BRASS 3` | DX7 (smk37_open) | `DX7` |
+| 234 | 062 | BRASS | `BRASS 4` | DX7 (smk37_open) | `DX7` |
+| 235 | 062 | BRASS | `BRASS 5` | DX7 (smk37_open) | `DX7` |
+| 236 | 062 | BRASS | `BRASS 6` | DX7 (smk37_open) | `DX7` |
+| 237 | 062 | BRASS | `BRASS 7` | DX7 (smk37_open) | `DX7` |
+| 238 | 062 | BRASS | `BRASS 8` | DX7 (smk37_open) | `DX7` |
+| 239 | 062 | BRASS | `Brass Ensemble` | Jr-106 | `JUNO` |
+| 240 | 062 | BRASS | `Brass III` | Jr-106 | `JUNO` |
+| 241 | 062 | BRASS | `Brass Swell` | Jr-106 | `JUNO` |
+| 242 | 062 | BRASS | `Fanfare` | Jr-106 | `JUNO` |
+| 243 | 062 | BRASS | `Fanfare Brass` | Jr-106 | `JUNO` |
+| 244 | 062 | BRASS | `High Brass` | Jr-106 | `JUNO` |
+| 245 | 062 | BRASS | `Mellow Legato B` | Jr-106 | `JUNO` |
+| 246 | 062 | BRASS | `Phase Brass` | Jr-106 | `JUNO` |
+| 247 | 062 | BRASS | `Synth Brass` | Jr-106 | `JUNO` |
+| 248 | 062 | BRASS | `Wah Brass` | Jr-106 | `JUNO` |
+| 249 | 066 | REED/PIPE | `SAX` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
+| 250 | 069 | REED/PIPE | `Oboe` | Jr-106 | `JUNO` |
+| 251 | 072 | REED/PIPE | `Clarinet` | Jr-106 | `JUNO` |
+| 252 | 074 | REED/PIPE | `FLUTE` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
+| 253 | 074 | REED/PIPE | `Flutes` | Jr-106 | `JUNO` |
+| 254 | 082 | SYN LEAD | `Accordion` | Jr-106 | `JUNO` |
+| 255 | 082 | SYN LEAD | `ARP 8BIT` | Felucca/winampFM | `LOFI` |
+| 256 | 082 | SYN LEAD | `ARP LEAD` | Felucca/winampFM | `TRIO` |
+| 257 | 082 | SYN LEAD | `B-3` | Jr-106 | `JUNO` |
+| 258 | 082 | SYN LEAD | `B-3 #2` | Jr-106 | `JUNO` |
+| 259 | 082 | SYN LEAD | `BDWHOCARES` | DX7 (smk37_open) | `DX7` |
+| 260 | 082 | SYN LEAD | `BI   BEN` | DX7 (smk37_open) | `DX7` |
+| 261 | 082 | SYN LEAD | `Blip Lead` | Jr-106 | `JUNO` |
+| 262 | 082 | SYN LEAD | `Blizzard` | Jr-106 | `JUNO` |
+| 263 | 082 | SYN LEAD | `BOWED METAL` | Felucca/winampFM | `PHYS` |
+| 264 | 082 | SYN LEAD | `BOWOAN` | DX7 (smk37_open) | `DX7` |
+| 265 | 082 | SYN LEAD | `Caverns` | Jr-106 | `JUNO` |
+| 266 | 082 | SYN LEAD | `Chopper Chord` | Jr-106 | `JUNO` |
+| 267 | 082 | SYN LEAD | `Chorus Funk` | Jr-106 | `JUNO` |
+| 268 | 082 | SYN LEAD | `Chunky Chorus` | Jr-106 | `JUNO` |
+| 269 | 082 | SYN LEAD | `Contact Wah` | Jr-106 | `JUNO` |
+| 270 | 082 | SYN LEAD | `Dark Ensemble` | Jr-106 | `JUNO` |
+| 271 | 082 | SYN LEAD | `Duke Lead` | Jr-106 | `JUNO` |
+| 272 | 082 | SYN LEAD | `Dust Storm` | Jr-106 | `JUNO` |
+| 273 | 082 | SYN LEAD | `Effect Sound 1` | Jr-106 | `JUNO` |
+| 274 | 082 | SYN LEAD | `Effect Sound 2` | Jr-106 | `JUNO` |
+| 275 | 082 | SYN LEAD | `Effect Sound 3` | Jr-106 | `JUNO` |
+| 276 | 082 | SYN LEAD | `Ethereal` | Jr-106 | `JUNO` |
+| 277 | 082 | SYN LEAD | `Forbidden Plane` | Jr-106 | `JUNO` |
+| 278 | 082 | SYN LEAD | `Froggy` | Jr-106 | `JUNO` |
+| 279 | 082 | SYN LEAD | `Funk` | Jr-106 | `JUNO` |
+| 280 | 082 | SYN LEAD | `Funky I` | Jr-106 | `JUNO` |
+| 281 | 082 | SYN LEAD | `Funky II` | Jr-106 | `JUNO` |
+| 282 | 082 | SYN LEAD | `Funky III` | Jr-106 | `JUNO` |
+| 283 | 082 | SYN LEAD | `Funny Cat` | Jr-106 | `JUNO` |
+| 284 | 082 | SYN LEAD | `FX Rise 1` | Jr-106 | `JUNO` |
+| 285 | 082 | SYN LEAD | `FX Rise 2` | Jr-106 | `JUNO` |
+| 286 | 082 | SYN LEAD | `Glassy Wah` | Jr-106 | `JUNO` |
+| 287 | 082 | SYN LEAD | `Going Up` | Jr-106 | `JUNO` |
+| 288 | 082 | SYN LEAD | `Hammer Lead` | Jr-106 | `JUNO` |
+| 289 | 082 | SYN LEAD | `Hand Claps` | Jr-106 | `JUNO` |
+| 290 | 082 | SYN LEAD | `Harmonica` | Jr-106 | `JUNO` |
+| 291 | 082 | SYN LEAD | `Init` | Jr-106 | `JUNO` |
+| 292 | 082 | SYN LEAD | `Lead I` | Jr-106 | `JUNO` |
+| 293 | 082 | SYN LEAD | `Lead II` | Jr-106 | `JUNO` |
+| 294 | 082 | SYN LEAD | `Lead III` | Jr-106 | `JUNO` |
+| 295 | 082 | SYN LEAD | `Lunar Landers` | Jr-106 | `JUNO` |
+| 296 | 082 | SYN LEAD | `Lute` | Jr-106 | `JUNO` |
+| 297 | 082 | SYN LEAD | `Martian Chord` | Jr-106 | `JUNO` |
+| 298 | 082 | SYN LEAD | `Melodic Taps` | Jr-106 | `JUNO` |
+| 299 | 082 | SYN LEAD | `MONO M` | DX7 (smk37_open) | `DX7` |
+| 300 | 082 | SYN LEAD | `MONO Z` | DX7 (smk37_open) | `DX7` |
+| 301 | 082 | SYN LEAD | `Mysterious Inve` | Jr-106 | `JUNO` |
+| 302 | 082 | SYN LEAD | `Neg Lead` | Jr-106 | `JUNO` |
+| 303 | 082 | SYN LEAD | `Owgan` | Jr-106 | `JUNO` |
+| 304 | 082 | SYN LEAD | `Perc Sound 1` | Jr-106 | `JUNO` |
+| 305 | 082 | SYN LEAD | `Perc Sound 2` | Jr-106 | `JUNO` |
+| 306 | 082 | SYN LEAD | `Phase Combo` | Jr-106 | `JUNO` |
+| 307 | 082 | SYN LEAD | `Phase Ensemble` | Jr-106 | `JUNO` |
+| 308 | 082 | SYN LEAD | `Popcorn` | Jr-106 | `JUNO` |
+| 309 | 082 | SYN LEAD | `PULSE LD` | Felucca/winampFM | `LOFI` |
+| 310 | 082 | SYN LEAD | `PWM Chorus` | Jr-106 | `JUNO` |
+| 311 | 082 | SYN LEAD | `RAVE` | Felucca/winampFM | `ANALOG` |
+| 312 | 082 | SYN LEAD | `Recorder` | Jr-106 | `JUNO` |
+| 313 | 082 | SYN LEAD | `Reed 1` | Jr-106 | `JUNO` |
+| 314 | 082 | SYN LEAD | `Reed 2` | Jr-106 | `JUNO` |
+| 315 | 082 | SYN LEAD | `Reed 3` | Jr-106 | `JUNO` |
+| 316 | 082 | SYN LEAD | `Repeater` | Jr-106 | `JUNO` |
+| 317 | 082 | SYN LEAD | `RESO` | Felucca/winampFM | `PHASE` |
+| 318 | 082 | SYN LEAD | `Resonance Funk` | Jr-106 | `JUNO` |
+| 319 | 082 | SYN LEAD | `Resonant Rise` | Jr-106 | `JUNO` |
+| 320 | 082 | SYN LEAD | `Rocket Men` | Jr-106 | `JUNO` |
+| 321 | 082 | SYN LEAD | `Rolling Wah` | Jr-106 | `JUNO` |
+| 322 | 082 | SYN LEAD | `SAW EM UP` | DX7 (smk37_open) | `DX7` |
+| 323 | 082 | SYN LEAD | `SAW EM UP2` | DX7 (smk37_open) | `DX7` |
+| 324 | 082 | SYN LEAD | `SAW EM UP3` | DX7 (smk37_open) | `DX7` |
+| 325 | 082 | SYN LEAD | `SAW LEAD` | Felucca/winampFM | `ANALOG` |
+| 326 | 082 | SYN LEAD | `Shaker` | Jr-106 | `JUNO` |
+| 327 | 082 | SYN LEAD | `SINE KEY` | Felucca/winampFM | `ANALOG` |
+| 328 | 082 | SYN LEAD | `STEP LEAD` | Felucca/winampFM | `LOFI` |
+| 329 | 082 | SYN LEAD | `Sustainer` | Jr-106 | `JUNO` |
+| 330 | 082 | SYN LEAD | `SYN LEAD 1` | DX7 (smk37_open) | `DX7` |
+| 331 | 082 | SYN LEAD | `SYN LEAD 2` | DX7 (smk37_open) | `DX7` |
+| 332 | 082 | SYN LEAD | `SYN LEAD 3` | DX7 (smk37_open) | `DX7` |
+| 333 | 082 | SYN LEAD | `SYN LEAD 4` | DX7 (smk37_open) | `DX7` |
+| 334 | 082 | SYN LEAD | `SYN LEAD 5` | DX7 (smk37_open) | `DX7` |
+| 335 | 082 | SYN LEAD | `SYN LEAD 6` | DX7 (smk37_open) | `DX7` |
+| 336 | 082 | SYN LEAD | `SYN LEAD 7` | DX7 (smk37_open) | `DX7` |
+| 337 | 082 | SYN LEAD | `SYN LEAD 8` | DX7 (smk37_open) | `DX7` |
+| 338 | 082 | SYN LEAD | `SYNC LEAD` | Felucca/winampFM | `TRIO` |
+| 339 | 082 | SYN LEAD | `The Surge` | Jr-106 | `JUNO` |
+| 340 | 082 | SYN LEAD | `Thud Wah` | Jr-106 | `JUNO` |
+| 341 | 082 | SYN LEAD | `Thunder` | Jr-106 | `JUNO` |
+| 342 | 082 | SYN LEAD | `TIMBALI` | DX7 (smk37_open) | `DX7` |
+| 343 | 082 | SYN LEAD | `TORIMTORA2` | DX7 (smk37_open) | `DX7` |
+| 344 | 082 | SYN LEAD | `UFO` | Jr-106 | `JUNO` |
+| 345 | 082 | SYN LEAD | `Vulcan Turbos` | Jr-106 | `JUNO` |
+| 346 | 082 | SYN LEAD | `Wah Release` | Jr-106 | `JUNO` |
+| 347 | 082 | SYN LEAD | `WAVE LEAD` | Felucca/winampFM | `LOFI` |
+| 348 | 082 | SYN LEAD | `WIRE` | Felucca/winampFM | `PHASE` |
+| 349 | 083 | SYN LEAD | `Calliope` | Jr-106 | `JUNO` |
+| 350 | 089 | SYN PAD | `CLOUD PAD` | Felucca/winampFM | `GRAIN` |
+| 351 | 089 | SYN PAD | `FROZEN` | Felucca/winampFM | `GRAIN` |
+| 352 | 089 | SYN PAD | `SOFT PAD` | Felucca/winampFM | `ANALOG` |
+| 353 | 089 | SYN PAD | `SYN PAD 1` | DX7 (smk37_open) | `DX7` |
+| 354 | 089 | SYN PAD | `SYN PAD 2` | DX7 (smk37_open) | `DX7` |
+| 355 | 089 | SYN PAD | `SYN PAD 3` | DX7 (smk37_open) | `DX7` |
+| 356 | 089 | SYN PAD | `SYN PAD 4` | DX7 (smk37_open) | `DX7` |
+| 357 | 089 | SYN PAD | `SYN PAD 5` | DX7 (smk37_open) | `DX7` |
+| 358 | 089 | SYN PAD | `SYN PAD 6` | DX7 (smk37_open) | `DX7` |
+| 359 | 089 | SYN PAD | `SYN PAD 7` | DX7 (smk37_open) | `DX7` |
+| 360 | 089 | SYN PAD | `SYN PAD 8` | DX7 (smk37_open) | `DX7` |
+| 361 | 089 | SYN PAD | `Synth Pad` | Jr-106 | `JUNO` |
+| 362 | 096 | SYN PAD | `Auto Noise Swee` | Jr-106 | `JUNO` |
+| 363 | 096 | SYN PAD | `FX Sweep` | Jr-106 | `JUNO` |
+| 364 | 096 | SYN PAD | `FX Sweep 1` | Jr-106 | `JUNO` |
+| 365 | 096 | SYN PAD | `Mellow Sweep` | Jr-106 | `JUNO` |
+| 366 | 096 | SYN PAD | `Noise Sweep` | Jr-106 | `JUNO` |
+| 367 | 096 | SYN PAD | `Noise Sweep 2` | Jr-106 | `JUNO` |
+| 368 | 096 | SYN PAD | `Slow Sweep` | Jr-106 | `JUNO` |
+| 369 | 096 | SYN PAD | `Space Sweep` | Jr-106 | `JUNO` |
+| 370 | 096 | SYN PAD | `Sweep I` | Jr-106 | `JUNO` |
+| 371 | 096 | SYN PAD | `Sweep II` | Jr-106 | `JUNO` |
+| 372 | 096 | SYN PAD | `Sweet Sweep` | Jr-106 | `JUNO` |
+| 373 | 100 | SYN FX | `ECHO` | DX7 (smk37_open) | `DX7` |
+| 374 | 100 | SYN FX | `GLITCH` | Felucca/winampFM | `GRAIN` |
+| 375 | 100 | SYN FX | `SHIMMER` | Felucca/winampFM | `GRAIN` |
+| 376 | 100 | SYN FX | `Space Sound 1` | Jr-106 | `JUNO` |
+| 377 | 100 | SYN FX | `Space Sound 2` | Jr-106 | `JUNO` |
+| 378 | 100 | SYN FX | `Space Sound 3` | Jr-106 | `JUNO` |
+| 379 | 100 | SYN FX | `Space Swell` | Jr-106 | `JUNO` |
+| 380 | 108 | ETHNIC | `Koto` | Jr-106 | `JUNO` |
+| 381 | 112 | ETHNIC | `TIBET` | DX7 (smk37_open) | `DX7` |
+| 382 | 115 | PERC/DRUMS | `STEEL DRUM` | DX7 (smk37_open) | `DX7` |
+| 383 | 115 | PERC/DRUMS | `Steel Drums` | Jr-106 | `JUNO` |
+| 384 | 116 | PERC/DRUMS | `BLOCK` | DX7 (smk37_open) | `DX7` |
+| 385 | 118 | PERC/DRUMS | `CONGA` | DX7 (smk37_open) | `DX7` |
+| 386 | 118 | PERC/DRUMS | `COWBELL` | DX7 (smk37_open) | `DX7` |
+| 387 | 118 | PERC/DRUMS | `Drum Booms` | Jr-106 | `JUNO` |
+| 388 | 118 | PERC/DRUMS | `FINGERCYM` | DX7 (smk37_open) | `DX7` |
+| 389 | 118 | PERC/DRUMS | `HAND DRUM` | Felucca/winampFM | `PHYS` |
+| 390 | 118 | PERC/DRUMS | `LOG DRUM` | DX7 (smk37_open) | `DX7` |
+| 391 | 118 | PERC/DRUMS | `Snare Drum` | Jr-106 | `JUNO` |
+| 392 | 118 | PERC/DRUMS | `Synth Drum` | Jr-106 | `JUNO` |
+| 393 | 118 | PERC/DRUMS | `TAMBOURINE` | DX7 (smk37_open) | `DX7` |
+| 394 | 118 | PERC/DRUMS | `Tom Toms` | Jr-106 | `JUNO` |
+| 395 | 118 | PERC/DRUMS | `Tomita` | Jr-106 | `JUNO` |
+| 396 | 118 | PERC/DRUMS | `TOMS` | Felucca/winampFM | `PHYS` |
+| 397 | 122 | SFX | `Wind` | Jr-106 | `JUNO` |
+| 398 | 122 | SFX | `WOODWIND 1` | DX7 (smk37_open) | `DX7` |
+| 399 | 122 | SFX | `WOODWIND 2` | DX7 (smk37_open) | `DX7` |
+| 400 | 122 | SFX | `WOODWIND 3` | DX7 (smk37_open) | `DX7` |
+| 401 | 122 | SFX | `WOODWIND 4` | DX7 (smk37_open) | `DX7` |
+| 402 | 122 | SFX | `WOODWIND 5` | DX7 (smk37_open) | `DX7` |
+| 403 | 122 | SFX | `WOODWIND 6` | DX7 (smk37_open) | `DX7` |
+| 404 | 122 | SFX | `WOODWIND 7` | DX7 (smk37_open) | `DX7` |
+| 405 | 122 | SFX | `WOODWIND 8` | DX7 (smk37_open) | `DX7` |
+| 406 | 123 | SFX | `Surf` | Jr-106 | `JUNO` |
+| 407 | 123 | SFX | `Surf's Up` | Jr-106 | `JUNO` |
+| 408 | 123 | SFX | `WAVES` | DX7 (smk37_open) | `DX7` |
+| 409 | 126 | SFX | `Helicopter` | Jr-106 | `JUNO` |
+| 410 | 128 | SFX | `ARCADE` | Felucca/winampFM | `NOISE` |
+| 411 | 128 | SFX | `DESCENT` | DX7 (smk37_open) | `DX7` |
+| 412 | 128 | SFX | `METAL` | Felucca/winampFM | `NOISE` |
+| 413 | 128 | SFX | `RAIN` | Felucca/winampFM | `NOISE` |
+| 414 | 128 | SFX | `SCRCH` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
+| 415 | 128 | SFX | `WHAT IF` | DX7 (smk37_open) | `DX7` |
+| 416 | 129 | PERC/DRUMS | `BRUSHES` | DX7 (smk37_open) | `DX7` |
+| 417 | 129 | PERC/DRUMS | `DEEP KIT` | Felucca/winampFM | `DRUM` |
+| 418 | 129 | PERC/DRUMS | `PERC KIT` | Felucca/winampFM | `DRUM` |
+| 419 | 129 | PERC/DRUMS | `PERCUSSION` | DX7 (smk37_open) | `DX7` |
+| 420 | 129 | PERC/DRUMS | `TIGHT KIT` | Felucca/winampFM | `DRUM` |
+| 421–452 | 130 | USER | `U01`–`U32` | User Flash | `Any` |

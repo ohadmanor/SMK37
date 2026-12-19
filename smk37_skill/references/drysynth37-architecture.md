@@ -32,7 +32,7 @@ This reference captures the concrete implementation patterns, memory optimizatio
 
 ## 3. Deterministic General MIDI Sound Table (`tools/gen_gm_table.py`)
 - Generates `build/gen/gm_sounds.h` (`GM_TABLE[]`, `GM_CAT_NAMES[15]`) deterministically at build time.
-- **Stability rule:** Map every sound to GM program `001..129` (plus `130 USER`), deduplicate by normalized name using fixed source priority (`SAMPLE` → `Organvave` → `Jr-106` → `DX7` → `Felucca/winampFM`), and sort by `(gm_prog, name_upper, src_prio, original_index)`. Guarantees identical `#001..#445` ordering on every build.
+- **Stability rule:** Map every sound to GM program `001..129` (plus `130 USER`), deduplicate by normalized name using fixed source priority (`SAMPLE` → `Organvave` → `Jr-106` → `DX7` → `Felucca/winampFM`), and sort by `(gm_prog, name_upper, src_prio, original_index)`. Guarantees identical `#001..#420` ordering on every build.
 
 ## 4. Hardware Controls, Sustain Pedal, Mod Wheel & Dual Pads
 - **Encoders & Buttons (`unified_synth.c`):**
