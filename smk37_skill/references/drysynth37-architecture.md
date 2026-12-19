@@ -14,6 +14,7 @@ This reference captures the concrete implementation patterns, memory optimizatio
   python3 -I scripts/fwsc_check.py build/drysynth-smk37-elite.fwsc --expect-model "SMK-37 Elite"
   ```
 - **FPU flags:** `tools/build.py` adds `"-mfprev1", "-ffp-contract=off"` to `CFLAGS` (required by `eng_organ.c` single-precision float DSP).
+- **Windows DevOps script (`devops/build_fwsc.bat`):** Every time a new feature, generator, asset, sound table, or build flag is added, **update `devops/build_fwsc.bat`** so the one-click Windows build script stays in sync and reproduces the full build + `fwsc_check.py` verification cleanly.
 - **Identity & Storage:** Package stem `drysynth-smk37`, identity `SMK-37 Elite_900`, USB product `DrySynth SMK37`, `storage.c` data family `DRYSYN` (`SMK37DATADRYSYN`).
 
 ## 2. Merging the 4 Repositories (Zero Sequencer, Zero FX)
@@ -32,7 +33,7 @@ This reference captures the concrete implementation patterns, memory optimizatio
 
 ## 3. Deterministic General MIDI Sound Table (`tools/gen_gm_table.py`)
 - Generates `build/gen/gm_sounds.h` (`GM_TABLE[]`, `GM_CAT_NAMES[15]`) deterministically at build time.
-- **Stability rule:** Map every sound to GM program `001..129` (plus `130 USER`), deduplicate by normalized name using fixed source priority (`SAMPLE` → `Organvave` → `Jr-106` → `DX7` → `Felucca/winampFM`), and sort by `(gm_prog, name_upper, src_prio, original_index)`. Guarantees identical `#001..#356` ordering on every build.
+- **Stability rule:** Map every sound to GM program `001..129` (plus `130 USER`), deduplicate by normalized name using fixed source priority (`SAMPLE` → `Organvave` → `Jr-106` → `DX7` → `Felucca/winampFM`), and sort by `(gm_prog, name_upper, src_prio, original_index)`. Guarantees identical `#001..#389` ordering on every build.
 
 ## 4. Hardware Controls, Sustain Pedal, Mod Wheel & Dual Pads
 - **Encoders & Buttons (`unified_synth.c`):**

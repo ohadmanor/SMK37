@@ -1,6 +1,6 @@
 # DrySynth37 (v1.0.1) — Unified Dry Synth Keyboard Firmware for M-Vave SMK-37 Elite
 
-**DrySynth37 v1.0.1** turns the **M-Vave SMK-37 Elite** into a dedicated, pure **dry synth keyboard** with **356 curated, deduplicated factory sounds + 32 User Flash slots**, organized in a **deterministic General MIDI (GM) category order** (displays `DrySynth37 v1.0.1` on the startup splash screen).
+**DrySynth37 v1.0.1** turns the **M-Vave SMK-37 Elite** into a dedicated, pure **dry synth keyboard** with **389 curated, deduplicated factory sounds + 32 User Flash slots**, organized in a **deterministic General MIDI (GM) category order** (displays `DrySynth37 v1.0.1` on the startup splash screen).
 
 It merges the synth engines and sound libraries from four open-source repositories—[`Jr-106`](https://github.com/fabiolopesmusic/Jr-106), [`organvave`](https://github.com/ruppert/organvave), [`winampFM`](https://github.com/hericdk/winampFM), and [`smk37_open`](https://github.com/m-vave/smk37_open)—while stripping out all sequencer/looper features and all audio effects (no delay, reverb, chorus, or master FX) for pure dry sound, maximum preset capacity, and instant live playability.
 
@@ -8,7 +8,7 @@ It merges the synth engines and sound libraries from four open-source repositori
 
 ## Key Features
 
-- **356 Unique Curated Factory Sounds + 32 User Slots:** One unified list sorted deterministically in **General MIDI (GM 001–129 + 130 USER)** order across 15 musical categories (`PIANO`, `CHROMATIC`, `ORGAN`, `GUITAR`, `BASS`, `STRINGS`, `BRASS`, `REED/PIPE`, `SYN LEAD`, `SYN PAD`, `SYN FX`, `ETHNIC`, `PERC/DRUMS`, `SFX`, `USER`).
+- **389 Unique Curated Factory Sounds + 32 User Slots:** One unified list sorted deterministically in **General MIDI (GM 001–129 + 130 USER)** order across 15 musical categories (`PIANO`, `CHROMATIC`, `ORGAN`, `GUITAR`, `BASS`, `STRINGS`, `BRASS`, `REED/PIPE`, `SYN LEAD`, `SYN PAD`, `SYN FX`, `ETHNIC`, `PERC/DRUMS`, `SFX`, `USER`).
 - **Zero Sequencer & Zero Effects:** Pure dry audio straight from the synth engines (`FELUCCA_DRY=1`).
 - **Dual-Mode 16 RGB Pads (`KNOB BANK` + `PAD BANK`):**
   - **`KNOB BANK` OFF (Default):** Play a separate **Pad Instrument** on the 16 velocity pads (default: **`DEEP KIT`**) simultaneously while playing any sound (default: **`PIANO`**) on the 37 velocity keys!
@@ -35,7 +35,7 @@ It merges the synth engines and sound libraries from four open-source repositori
 | **`K1`** (Leftmost) | **Master Volume** (live `VOL %` shown in top status bar) |
 | **`K2` – `K6`** | **Direct Sound Edit** parameters (`KNOB BANK` flips Tone vs Env/Glide when in Editor) |
 | **`K7`** (2nd from right) | **Change Category** (`PIANO` → `CHROMATIC` → `ORGAN` → ... → `USER`) |
-| **`K8`** (Rightmost) | **Change Sound** (Previous / Next sound `#001`–`#388`) |
+| **`K8`** (Rightmost) | **Change Sound** (Previous / Next sound `#001`–`#421`) |
 
 ### 2. Navigation & Function Buttons
 | Button | Function |
@@ -475,16 +475,49 @@ Built on the open-source SMK-37 community ecosystem (GPL-3.0-only):
 | 342 | 123 | SFX | `Surf's Up` | Jr-106 | `JUNO` |
 | 343 | 128 | SFX | `DESCENT` | DX7 (smk37_open) | `DX7` |
 | 344 | 128 | SFX | `WHAT IF` | DX7 (smk37_open) | `DX7` |
-| 345 | 129 | PERC/DRUMS | `606 KIT` | Felucca/winampFM | `DRUM` |
-| 346 | 129 | PERC/DRUMS | `808 KIT` | Felucca/winampFM | `DRUM` |
-| 347 | 129 | PERC/DRUMS | `909 KIT` | Felucca/winampFM | `DRUM` |
-| 348 | 129 | PERC/DRUMS | `ACOUSTIC KIT` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
-| 349 | 129 | PERC/DRUMS | `BOOM BAP` | Felucca/winampFM | `DRUM` |
-| 350 | 129 | PERC/DRUMS | `DEEP KIT` | Felucca/winampFM | `DRUM` |
-| 351 | 129 | PERC/DRUMS | `DR-55 KIT` | Felucca/winampFM | `DRUM` |
-| 352 | 129 | PERC/DRUMS | `DRUM KIT` | Felucca/winampFM | `DRUM` |
-| 353 | 129 | PERC/DRUMS | `PERC KIT` | Felucca/winampFM | `DRUM` |
-| 354 | 129 | PERC/DRUMS | `RHYTHM 66` | Felucca/winampFM | `DRUM` |
-| 355 | 129 | PERC/DRUMS | `TECHNO` | Felucca/winampFM | `DRUM` |
-| 356 | 129 | PERC/DRUMS | `TR-77 KIT` | Felucca/winampFM | `DRUM` |
-| 357–388 | 130 | USER | `U01`–`U32` | User Flash | `Any` |
+| 345 | 129 | PERC/DRUMS | `606 GM16` | Felucca/winampFM | `DRUM` |
+| 346 | 129 | PERC/DRUMS | `606 KIT` | Felucca/winampFM | `DRUM` |
+| 347 | 129 | PERC/DRUMS | `808 GM16` | Felucca/winampFM | `DRUM` |
+| 348 | 129 | PERC/DRUMS | `808 KIT` | Felucca/winampFM | `DRUM` |
+| 349 | 129 | PERC/DRUMS | `80S KIT` | Felucca/winampFM | `DRUM` |
+| 350 | 129 | PERC/DRUMS | `909 GM16` | Felucca/winampFM | `DRUM` |
+| 351 | 129 | PERC/DRUMS | `909 KIT` | Felucca/winampFM | `DRUM` |
+| 352 | 129 | PERC/DRUMS | `ACOUSTIC KIT` | SAMPLE (Felucca/winampFM) | `SAMPLE` |
+| 353 | 129 | PERC/DRUMS | `AFRO KIT` | Felucca/winampFM | `DRUM` |
+| 354 | 129 | PERC/DRUMS | `AMBIENT KIT` | Felucca/winampFM | `DRUM` |
+| 355 | 129 | PERC/DRUMS | `ARCADE KIT` | Felucca/winampFM | `DRUM` |
+| 356 | 129 | PERC/DRUMS | `BOOM BAP` | Felucca/winampFM | `DRUM` |
+| 357 | 129 | PERC/DRUMS | `BOOMBAP 16` | Felucca/winampFM | `DRUM` |
+| 358 | 129 | PERC/DRUMS | `BRASIL 2` | Felucca/winampFM | `DRUM` |
+| 359 | 129 | PERC/DRUMS | `BRASIL KIT` | Felucca/winampFM | `DRUM` |
+| 360 | 129 | PERC/DRUMS | `CHIP KIT` | Felucca/winampFM | `DRUM` |
+| 361 | 129 | PERC/DRUMS | `DEEP HOUSE` | Felucca/winampFM | `DRUM` |
+| 362 | 129 | PERC/DRUMS | `DEEP KIT` | Felucca/winampFM | `DRUM` |
+| 363 | 129 | PERC/DRUMS | `DEMBOW KIT` | Felucca/winampFM | `DRUM` |
+| 364 | 129 | PERC/DRUMS | `DISCO KIT` | Felucca/winampFM | `DRUM` |
+| 365 | 129 | PERC/DRUMS | `DR-55 KIT` | Felucca/winampFM | `DRUM` |
+| 366 | 129 | PERC/DRUMS | `DRILL KIT` | Felucca/winampFM | `DRUM` |
+| 367 | 129 | PERC/DRUMS | `DRUM KIT` | Felucca/winampFM | `DRUM` |
+| 368 | 129 | PERC/DRUMS | `DUBSTEP KIT` | Felucca/winampFM | `DRUM` |
+| 369 | 129 | PERC/DRUMS | `ELECTRO 16` | Felucca/winampFM | `DRUM` |
+| 370 | 129 | PERC/DRUMS | `GARAGE KIT` | Felucca/winampFM | `DRUM` |
+| 371 | 129 | PERC/DRUMS | `GLITCH KIT` | Felucca/winampFM | `DRUM` |
+| 372 | 129 | PERC/DRUMS | `HOUSE KIT` | Felucca/winampFM | `DRUM` |
+| 373 | 129 | PERC/DRUMS | `HYPER KIT` | Felucca/winampFM | `DRUM` |
+| 374 | 129 | PERC/DRUMS | `INDUST KIT` | Felucca/winampFM | `DRUM` |
+| 375 | 129 | PERC/DRUMS | `JAZZ KIT` | Felucca/winampFM | `DRUM` |
+| 376 | 129 | PERC/DRUMS | `JUNGLE KIT` | Felucca/winampFM | `DRUM` |
+| 377 | 129 | PERC/DRUMS | `LATIN 16` | Felucca/winampFM | `DRUM` |
+| 378 | 129 | PERC/DRUMS | `LO-FI KIT` | Felucca/winampFM | `DRUM` |
+| 379 | 129 | PERC/DRUMS | `MINIMAL KIT` | Felucca/winampFM | `DRUM` |
+| 380 | 129 | PERC/DRUMS | `PERC KIT` | Felucca/winampFM | `DRUM` |
+| 381 | 129 | PERC/DRUMS | `PHONK KIT` | Felucca/winampFM | `DRUM` |
+| 382 | 129 | PERC/DRUMS | `RHYTHM 66` | Felucca/winampFM | `DRUM` |
+| 383 | 129 | PERC/DRUMS | `SYNTHWV KIT` | Felucca/winampFM | `DRUM` |
+| 384 | 129 | PERC/DRUMS | `TECHNO` | Felucca/winampFM | `DRUM` |
+| 385 | 129 | PERC/DRUMS | `TECHNO 16` | Felucca/winampFM | `DRUM` |
+| 386 | 129 | PERC/DRUMS | `TR-77 KIT` | Felucca/winampFM | `DRUM` |
+| 387 | 129 | PERC/DRUMS | `TRAP KIT` | Felucca/winampFM | `DRUM` |
+| 388 | 129 | PERC/DRUMS | `TRIBAL KIT` | Felucca/winampFM | `DRUM` |
+| 389 | 129 | PERC/DRUMS | `VINTAGE KIT` | Felucca/winampFM | `DRUM` |
+| 390–421 | 130 | USER | `U01`–`U32` | User Flash | `Any` |

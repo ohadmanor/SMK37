@@ -90,7 +90,8 @@ the panel. Git: work on a branch; the owner merges, pushes, tags and publishes.
    `BOARD=smk37 MODEL=elite sh build.sh` (SLOOP/Felucca-layer), `./build.sh` (fm1-base), BB-37's `board/build.py`.
 4. `sh scripts/build_all_models.sh` for the three models (copies each package out immediately — models share
    `build/` intermediates), then hand over packages with SHA-256 and the `fwsc_check.py` verdict.
-5. For repos with an FM-1 target that must stay upstream-identical: hash before, `sha256sum -c` after, FM-1 built
+5. **Keep `devops/build_fwsc.bat` in sync:** Every time a new feature, code generator, asset, sound table, or build flag is added, update `devops/build_fwsc.bat` so the Windows build script stays up to date and reproduces the complete firmware build and `fwsc_check.py` verification cleanly.
+6. For repos with an FM-1 target that must stay upstream-identical: hash before, `sha256sum -c` after, FM-1 built
    last before tests (`__DATE__` makes day-to-day builds differ).
 
 ## Workflow C — install, backup, recovery (triage)
