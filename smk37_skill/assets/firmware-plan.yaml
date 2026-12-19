@@ -1,0 +1,116 @@
+# firmware-plan.yaml: every decision for one new SMK-37 firmware, in one place.
+# Copy into the new repository, fill it from the owner's answers (a few questions at a time), show it, get an OK.
+# Change this file first, then the code. Patterns: references/controls-and-ux.md. Modelled on the fm1-to-smk37
+# kit's smk37-port.yaml and SLOOP Multichannel's use of it (device_tests as the honest test record).
+
+firmware:
+  name: ""                  # product name (no trademarks, no "xxx37" of someone else's project)
+  concept: ""               # one or two sentences: what it is, how it plays
+  sound: ""                 # engine idea: voices, synthesis type, effects, samples (and their licences)
+  skeleton: vector37        # vector37 | makkuro37 | fm1-base | felucca | sloop | other (references/new-firmware.md §1)
+  skeleton_commit: ""       # the commit/tag the fork starts from
+  licence: GPL-3.0-only     # forced by skeleton A/C; fm1-base apps may choose
+  priorities:               # what must feel right first, most important first
+    - ""
+
+identity:
+  data_family: ""           # 1..7 chars [A-Z0-9], unique (owner tag SMK37DATA+family at 0xAF000)
+  number_family: ""         # e.g. 7XY / 9XY / own; check references/packages-and-identity.md §2 for collisions
+  elite_identity: ""        # e.g. "SMK-37 Elite_7XY" (<= 20 chars)
+  loader_identity: ""       # keep ota-<model>_7xx or _9xx so common installers can resume
+  usb_name: ""              # USB-MIDI product name; include "SMK" (installer port filters)
+  version: "0.1"
+
+models:                     # one package per model, all from the start; Elite tested on the owner's unit
+  - elite
+  - pro                     # also used for Starrykey 37 Play
+  - mke
+
+keys:
+  range: all37              # all37 | middle27 (+ outer keys for something else)
+  outer: extend             # extend | drums | chord_types | transpose | off | custom
+  velocity: factory         # factory curves (default) | setting (DYNAMIC/SOFT/HARD/FIXED) | fixed
+  notes: ""
+
+pads:
+  pattern: ""               # steps | voices | strum | picker | functions | memories | drum_kit | launch | custom
+  order: reading            # reading: pads 1-8 top row (hardware 0..7), 9-16 bottom (8..15)
+  events: true              # SMK_PAD_EVENTS 1: pads are events, not FM-1 note bits
+  velocity: true
+  pressure: false           # pad_press 0..127 as a modulation source
+  colours: ""               # what each colour means (same on screen and pads)
+  idle: dark                # dark | dim
+  pad_light_setting: true   # PAD LIGHT 25/50/75/100 %
+
+faders:
+  pattern: ""               # banks | mixer | macros | no_direct_control | custom
+  takeover: soft
+  banks: {}                 # A: [f1, f2, f3, f4], B: [...]
+  screen: bar               # bar overlay | bank page | none
+
+wheels:
+  pitch: { target: bend, range_semitones: 2, slew_ms: 6 }
+  mod: { target: vibrato, detail: "" }
+  calibration: auto         # auto | taught (hardware calibration, own small object)
+
+knobs:
+  layout: ""                # fm1_top_row | page_per_button | layers | custom
+  K1: master                # virtual MASTER pot, or something else
+  K2: ""
+  K3: ""
+  K4: ""
+  K5: ""
+  K6: ""
+  K7: ""
+  K8: ""
+
+buttons:                    # 18 buttons; keep OCT- + OCT+ (5 s) for update mode / UBOOT
+  KNOB BANK: ""
+  FADER BANK: ""
+  "<": ""
+  ">": ""
+  OCTAVE-: ""
+  OCTAVE+: ""
+  ARP: ""
+  NOTE REPEAT: ""
+  SCALE: ""
+  CHORD: ""
+  GLOBE: ""
+  BT: ""
+  PATCH: ""                 # often: hold for SETUP
+  PARA: ""
+  FX: ""
+  SEQ: ""
+  SEQ PLAY: ""
+  SEQ REC: ""
+
+screen:
+  style: ""                 # e.g. one main view + pages; knob row at the bottom
+  colours: ""
+  rules:                    # keep unless the owner removes one
+    - group screens by meaning; the knob block at the bottom, in panel order
+    - the screen shows what you touch first (value next to the thing, a short hint line)
+    - same colours and same places on screen, pads and knob caps
+    - no hidden modes; play first, few menus
+
+features:
+  trs_midi_out: true        # mirrors USB MIDI out; setting OFF/channel
+  midi_in: usb              # TRS MIDI IN does not exist on the SMK
+  usb_audio: false          # UAC stereo (or stems, see SLOOP Multichannel)
+  daw_mode: false
+  pedal: none               # none | sustain | start_stop | custom
+  console: true             # CDC serial console for bring-up (debug builds at least)
+  fm1_build: false          # also target the FM-1? (references/new-firmware.md §12)
+
+storage:                    # A/B objects from 0x9D000, payload <= 3840 B, owner tag at 0xAF000
+  objects:
+    - { name: settings, size: 0, notes: "" }
+  usrflash: false           # true only with the 0xEA000 marker release + documented return path
+  autosave_seconds: 3
+
+settings_menu: []           # e.g. [PAD LIGHT, KEY VELOCITY, BEND RANGE, TRS MIDI OUT, ABOUT]
+
+device_tests:               # what was tested on which unit; for the README and release notes: say exactly this
+  - { date: "", model: "SMK-37 Elite", build: "", result: "" }
+
+open_questions: []

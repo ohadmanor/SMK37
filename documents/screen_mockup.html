@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMK-37 Elite — DrySynth37 Screen Mockup</title>
+<style>
+  :root {
+    --bg: #0f1218;
+    --card: #181d26;
+    --border: #2c3547;
+    --text: #e6ecf5;
+    --muted: #8b9bb4;
+    --accent: #50d2ff;
+    --gold: #ffc83c;
+    --green: #78ff96;
+    --coral: #ff785a;
+    --purple: #d28cff;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+
+  /* Interactive simulator bar */
+  .sim-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 24px;
+  }
+  .sim-bar .label { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+  button.hw {
+    background: #232a38; color: var(--text); border: 1px solid #3c485f;
+    border-radius: 6px; padding: 7px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: 0.12s;
+  }
+  button.hw:hover { background: #2f394c; border-color: var(--accent); }
+  button.hw.active { background: #1e3b52; border-color: var(--accent); color: #fff; }
+  button.hw.combo { border-color: var(--gold); color: var(--gold); }
+
+  /* Grid of all screens */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .card.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card-head { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .card-title { font-weight: 700; font-size: 15px; }
+  .trigger {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: #243044; color: var(--accent); border: 1px solid #354968;
+  }
+
+  /* Actual 240x240 LCD bezel (scaled 1.25x = 300x300 for crisp viewing) */
+  .bezel {
+    padding: 8px; background: #0a0c10; border: 2px solid #3a4356; border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .lcd {
+    width: 240px; height: 240px; background: #0a0c10; position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    font-family: 'Consolas', 'DejaVu Sans Mono', monospace;
+    transform-origin: top left;
+  }
+  .notes { width: 100%; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .notes b { color: var(--text); }
+
+  /* Shared LCD elements */
+  .top-bar {
+    height: 36px; background: #161e2e; border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 8px;
+    font-size: 13px; font-weight: 700;
+  }
+  .badge-dry { color: var(--green); font-size: 11px; }
+  .vol-txt { color: #dce4f0; font-size: 11px; }
+
+  /* Screen 1: Main Play (stretched full 240x240) */
+  .s1-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px; }
+  .s1-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .s1-num { font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1; }
+  .s1-cat-big { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .s1-name { font-size: 30px; font-weight: 800; color: #fff; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s1-sub { font-size: 11px; color: #9ab0cc; }
+  .s1-pads {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+    background: #111620; padding: 6px; border-radius: 4px; margin-top: 4px;
+  }
+  .pad { height: 18px; border-radius: 3px; background: #233349; font-size: 9px; display: flex; align-items: center; justify-content: center; color: #9cb4d4; }
+  .pad.on { background: var(--gold); color: #111; font-weight: 800; }
+
+  /* Screen 2: Category Browser */
+  .s2-list { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; }
+  .s2-row {
+    flex: 1; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 8px; border-radius: 4px; background: #141923; font-size: 13px; font-weight: 700;
+    border-left: 4px solid #445;
+  }
+  .s2-row.sel { background: #243148; color: #fff; border-left-color: var(--accent); }
+
+  /* Screen 3: Dry Sound Editor */
+  .s3-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .bar-lbl { width: 62px; color: #d8e0ec; }
+  .bar-bg { flex: 1; height: 16px; background: #202632; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--coral); }
+
+  /* Screen 4: Pad Assign */
+  .s4-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; }
+  .s4-pads { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .s4-pad { height: 26px; border-radius: 4px; background: #2a2438; border: 1px solid var(--gold); color: var(--gold); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .s4-pad.assigned { background: var(--gold); color: #111; }
+
+  /* Screen 5: Save User */
+  .s5-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+  .s5-box { border: 2px solid var(--green); background: #151c26; padding: 8px; font-size: 20px; font-weight: 800; color: #fff; text-align: center; border-radius: 6px; }
+  .s5-btns { display: flex; gap: 8px; }
+  .s5-btn { flex: 1; text-align: center; padding: 8px; border-radius: 5px; font-size: 12px; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<h1>SMK-37 Elite — DrySynth37 Screen Mockup (240×240 LCD)</h1>
+<div class="sub">Click any hardware button below to highlight which screen it opens. Tell me for each screen what you want stretched, moved, or changed!</div>
+
+<div class="sim-bar">
+  <span class="label">SIMULATE BUTTON:</span>
+  <button class="hw active" onclick="focusCard(1, this)">PATCH (Main Play)</button>
+  <button class="hw" onclick="focusCard(2, this)">PATCH (from Play) / K7 (Category)</button>
+  <button class="hw" onclick="focusCard(3, this)">PARA (Sound Editor)</button>
+  <button class="hw combo" onclick="focusCard(4, this)">KNOB BANK + FADER BANK (Pad Assign)</button>
+  <button class="hw" onclick="focusCard(5, this)">BT (Save User Sound)</button>
+  <button class="hw" onclick="stepSound(-1)">&lt; / K8-</button>
+  <button class="hw" onclick="stepSound(1)">&gt; / K8+</button>
+</div>
+
+<div class="grid">
+
+  <!-- SCREEN 1: MAIN PLAY -->
+  <div class="card highlight" id="card-1">
+    <div class="card-head">
+      <span class="card-title">1. Main Play View</span>
+      <span class="trigger">Default / PATCH</span>
+    </div>
+    <div class="bezel">
+      <div class="lcd">
+        <div class="top-bar">
+          <span style="color:var(--accent)" id="s1-cat-top">PIANO</span>
+          <span class="vol-txt">K1 VOL 80%</span>
+          <span class="badge-dry">DRY</span>
+        </div>
+        <div class="s1-body">
+          <div class="s1-top">
+            <span class="s1-num" id="s1-num">#003</span>
+            <span class="s1-cat-big" id="s1-cat-big">PIANO</span>
+          </div>
+          <div class="s1-name" id="s1-name">PIANO</div>
+          <div class="s1-sub">K7: CATEGORY &nbsp;|&nbsp; K8 / &lt;&gt;: SOUND</div>
+          <div style="background:#141b28;border:1px solid #2e3b54;border-left:4px solid var(--coral);border-radius:4px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:11px;color:var(--coral);font-weight:800;" id="s1-pad-mode">PADS PLAY</span>
+            <span style="font-size:14px;color:#fff;font-weight:800;" id="s1-pad-sound">#442 DEEP KIT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <b>Opened by:</b> Power-on, or pressing <b>PATCH</b> from any other screen.<br>
+      <b>KNOB BANK OFF:</b> 16 Pads play Pad Instrument (default <b>#442 DEEP KIT</b>) while Keys play active sound.<br>
+      <b>KNOB BANK ON:</b> 16 Pads act as 1-tap Quick-Access Favorite Sound shortcuts.<br>
+      <b>Controls:</b> <b>K1</b> Vol · <b>K7</b> Category · <b>K8 / &lt;&gt;</b> Sound.
+    </div>
+  </div>
+
+  <!-- SCREEN 2: CATEGORY BROWSER -->
+  <div class="card" id="card-2">
+    <div class="card-head">
+      <span class="card-title">2. Category Browser</span>
+      <span class="trigger">PATCH (from Play)</span>
+    </div>
+    <div class="bezel">
+      <div class="lcd">
+        <div class="top-bar" style="border-color:var(--purple)">
+          <span style="color:var(--purple)">CATEGORIES (15)</span>
+          <span class="vol-txt">PATCH: PLAY</span>
+        </div>
+        <div class="s2-list">
+          <div class="s2-row sel"><span>PIANO</span><span style="color:var(--gold)">34</span></div>
+          <div class="s2-row" style="border-left-color:#00d2b4"><span>CHROMATIC</span><span>25</span></div>
+          <div class="s2-row" style="border-left-color:#ffc83c"><span>ORGAN</span><span>82</span></div>
+          <div class="s2-row" style="border-left-color:#ffa046"><span>GUITAR</span><span>35</span></div>
+          <div class="s2-row" style="border-left-color:#5ae682"><span>BASS</span><span>30</span></div>
+          <div class="s2-row" style="border-left-color:#be82ff"><span>STRINGS</span><span>41</span></div>
+          <div class="s2-row" style="border-left-color:#ff6e50"><span>SYN LEAD</span><span>98</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <b>Opened by:</b> Tapping <b>PATCH</b> while on Main Play.<br>
+      <b>Controls:</b> <b>K7</b> scroll category · <b>K8 / &lt; &gt;</b> pick sound · <b>PATCH</b> returns to Main Play.
+    </div>
+  </div>
+
+  <!-- SCREEN 3: DRY SOUND EDITOR -->
+  <div class="card" id="card-3">
+    <div class="card-head">
+      <span class="card-title">3. Dry Sound Editor</span>
+      <span class="trigger">PARA Button</span>
+    </div>
+    <div class="bezel">
+      <div class="lcd">
+        <div class="top-bar" style="border-color:var(--coral)">
+          <span style="color:var(--coral)">EDIT: PIANO</span>
+          <span class="vol-txt">P1/2 (TONE)</span>
+        </div>
+        <div class="s3-body">
+          <div class="bar-row"><span class="bar-lbl">K2 P1</span><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div></div>
+          <div class="bar-row"><span class="bar-lbl">K3 P2</span><div class="bar-bg"><div class="bar-fill" style="width:54%"></div></div></div>
+          <div class="bar-row"><span class="bar-lbl">K4 P3</span><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div></div>
+          <div class="bar-row"><span class="bar-lbl">K5 CUT</span><div class="bar-bg"><div class="bar-fill" style="width:86%;background:var(--accent)"></div></div></div>
+          <div class="bar-row"><span class="bar-lbl">K6 RES</span><div class="bar-bg"><div class="bar-fill" style="width:28%;background:var(--accent)"></div></div></div>
+          <div class="s1-sub" style="text-align:center;color:var(--green)">KNOB BANK: ENV PAGE · PATCH: PLAY · BT: SAVE</div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <b>Opened by:</b> Pressing <b>PARA</b>.<br>
+      <b>Controls:</b> <b>K2–K6</b> edit parameters · <b>KNOB BANK</b> flips Tone/Env · <b>Faders 1–4</b> ADSR · <b>PATCH</b> returns to Main Play.
+    </div>
+  </div>
+
+  <!-- SCREEN 4: PAD BANK (DUAL BEHAVIOR BASED ON KNOB BANK) -->
+  <div class="card" id="card-4">
+    <div class="card-head">
+      <span class="card-title">4. PAD BANK Assign</span>
+      <span class="trigger" style="color:var(--gold);border-color:var(--gold)">KNOB BANK + FADER BANK</span>
+    </div>
+    <div class="bezel">
+      <div class="lcd">
+        <div class="top-bar" style="border-color:var(--gold)">
+          <span style="color:var(--gold)">PAD BANK ASSIGN</span>
+          <span class="vol-txt">PATCH: PLAY</span>
+        </div>
+        <div class="s4-body">
+          <div style="background:#1c2434;border-left:3px solid var(--accent);padding:6px 8px;border-radius:4px;">
+            <div style="font-size:10px;color:var(--accent);font-weight:800">IF KNOB BANK = ON (QUICK ACCESS):</div>
+            <div style="font-size:12px;color:#fff;font-weight:700">Tap Pad 1–16 → Assign sound to that pad</div>
+          </div>
+          <div style="background:#1c2434;border-left:3px solid var(--coral);padding:6px 8px;border-radius:4px;">
+            <div style="font-size:10px;color:var(--coral);font-weight:800">IF KNOB BANK = OFF (PLAY PADS):</div>
+            <div style="font-size:12px;color:#fff;font-weight:700">Assigns sound to ALL 16 pads (trk[1])</div>
+          </div>
+          <div class="s4-pads">
+            <div class="s4-pad assigned">1</div><div class="s4-pad">2</div><div class="s4-pad">3</div><div class="s4-pad">4</div>
+            <div class="s4-pad">5</div><div class="s4-pad">6</div><div class="s4-pad">7</div><div class="s4-pad">8</div>
+            <div class="s4-pad">9</div><div class="s4-pad">10</div><div class="s4-pad">11</div><div class="s4-pad">12</div>
+            <div class="s4-pad">13</div><div class="s4-pad">14</div><div class="s4-pad">15</div><div class="s4-pad">16</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <b>Triggered by:</b> Pressing <b>KNOB BANK + FADER BANK</b> together (<b>PAD BANK</b>).<br>
+      <b>a. KNOB BANK ON:</b> Saves current sound to the selected Pad (1–16) as a quick-access shortcut.<br>
+      <b>b. KNOB BANK OFF:</b> Assigns current sound to <b>all 16 pads</b> to play simultaneously with the keyboard (default: <b>#442 DEEP KIT</b>).
+    </div>
+  </div>
+
+  <!-- SCREEN 5: SAVE USER SOUND -->
+  <div class="card" id="card-5">
+    <div class="card-head">
+      <span class="card-title">5. Save User Sound</span>
+      <span class="trigger" style="color:var(--green);border-color:var(--green)">BT Button</span>
+    </div>
+    <div class="bezel">
+      <div class="lcd">
+        <div class="top-bar" style="border-color:var(--green)">
+          <span style="color:var(--green)">SAVE USER SOUND</span>
+          <span class="vol-txt">U01–U32</span>
+        </div>
+        <div class="s5-body">
+          <div style="font-size:13px;color:var(--gold);font-weight:700">SLOT: U03 (EMPTY)</div>
+          <div class="s5-box" id="s5-name">PIANO</div>
+          <div class="s1-sub" style="text-align:center">TAP PAD 1–16 TO STORE IN USER BANK</div>
+          <div class="s5-btns">
+            <div class="s5-btn" style="background:#216e41;color:#fff">PAD: SAVE</div>
+            <div class="s5-btn" style="background:#4a262c;color:#ddd">PATCH: CANCEL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <b>Opened by:</b> Pressing <b>BT</b>.<br>
+      <b>Controls:</b> Tap <b>Pad 1–16</b> to save the edited sound into User Bank · <b>PATCH</b> or <b>BT</b> cancels and returns to Main Play.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const demoSounds = [
+    { num: "#003", cat: "PIANO", name: "PIANO" },
+    { num: "#016", cat: "PIANO", name: "E PIANO I" },
+    { num: "#062", cat: "ORGAN", name: "JAZZ B3" },
+    { num: "#074", cat: "ORGAN", name: "ROCK ORGAN" },
+    { num: "#190", cat: "BASS", name: "SYN BASS 1" },
+    { num: "#431", cat: "PERC/DRUMS", name: "DRUM KIT" },
+    { num: "#442", cat: "SFX", name: "SCRCH" }
+  ];
+  let idx = 0;
+
+  function focusCard(n, btn) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('highlight'));
+    document.getElementById('card-' + n).classList.add('highlight');
+    document.querySelectorAll('button.hw').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function stepSound(d) {
+    idx = (idx + d + demoSounds.length) % demoSounds.length;
+    const s = demoSounds[idx];
+    document.getElementById('s1-num').textContent = s.num;
+    document.getElementById('s1-cat-top').textContent = s.cat;
+    document.getElementById('s1-cat-big').textContent = s.cat;
+    document.getElementById('s1-name').textContent = s.name;
+    document.getElementById('s4-name').textContent = s.num + ' ' + s.name;
+    document.getElementById('s5-name').textContent = s.name;
+  }
+</script>
+</body>
+</html>

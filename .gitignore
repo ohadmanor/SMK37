@@ -1,0 +1,14 @@
+# Build outputs & firmware packages
+dist/
+build/
+*.fwsc
+*.bin
+*.elf
+*.o
+*.dis
+
+# Python / OS / Editor
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
