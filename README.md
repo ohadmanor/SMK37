@@ -66,6 +66,36 @@ It merges the synth engines and sound libraries from four open-source repositori
 
 ---
 
+## How to Install & Recovery
+
+> [!IMPORTANT]
+> **First-time safety checklist:**
+> 1. Ensure your SMK-37 Elite is on stock **V016** first (if on V013/V015, update with M-Vave's **M-UPGRADE** first).
+> 2. Take a **full flash backup** before your first custom install using **M-Flasher** (`backup`) or `jl-uboot-tool`, and verify two dumps with:
+>    ```sh
+>    python -I smk37_skill/scripts/verify_dump.py dump1.bin dump2.bin
+>    ```
+>    *(Factory key/pad/wheel calibration at `0xC1224` is unique to your unit and cannot be re-downloaded.)*
+> 3. Always verify the package matches your model (**never** flash an FM-1 or Pro package onto an Elite):
+>    ```sh
+>    python -I smk37_skill/scripts/fwsc_check.py dist/drysynth-smk37-elite.fwsc --expect-model "SMK-37 Elite"
+>    ```
+
+### Installing `drysynth-smk37-elite.fwsc`
+1. Connect your **SMK-37 Elite** to your PC via USB-C and power it on.
+2. **Option A — Web Installer (Chrome or Edge):**
+   - *(Windows tip: enable `chrome://flags/#use-winrt-midi-api` first to prevent the browser from hanging at "switching to update mode".)*
+   - Open the SMK-37 Web Installer at `https://genkigenki.github.io/smk37/`, click **Connect**, drop/select `dist/drysynth-smk37-elite.fwsc`, and click **Install**.
+   - If Chrome/Edge gets stuck at *"switching to update mode"*, close all Chrome/Edge processes in Task Manager, reopen, click **Connect**, and click **Install** again.
+3. **Option B — M-Flasher or CLI (`fm1_install.py`):**
+   - Flash `dist/drysynth-smk37-elite.fwsc` using [M-Flasher](https://github.com/jvitkauskas/m-flasher) or `python tools/fm1_install.py dist/drysynth-smk37-elite.fwsc` (requires `pip install mido python-rtmidi`).
+
+### Recovery & Returning to Stock Firmware
+- **Enter Update / UBOOT Mode manually:** Hold **`OCTAVE-` + `OCTAVE+` for 5 seconds** (or hold **`OCTAVE-`** while powering on for recovery updater mode).
+- **Return to M-Vave Stock Firmware:** Because DrySynth37 preserves the `SMK-37 Elite` model identity and protected stock flash regions, simply run **M-UPGRADE** with M-Vave's official `SMK-37 Elite_016.fwsc` (or flash it via M-Flasher).
+
+---
+
 ## Project Structure
 
 - `documents/` — [Implementation Plan](documents/implementation_plan.md), [Interactive HTML Screen Mockup](documents/screen_mockup.html), [5-Screen Overview](documents/screens_overview.png), [GM Sound Table](documents/sound_table_gm.md), and [Firmware Plan](documents/firmware-plan.yaml).
