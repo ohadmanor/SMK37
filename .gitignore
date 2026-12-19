@@ -1,3 +1,6 @@
+# Local AI / Claude config
+.claude/
+
 # Build outputs & firmware packages
 dist/
 build/
