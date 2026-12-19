@@ -1,6 +1,6 @@
-# DrySynth37 — Unified Dry Synth Keyboard Firmware for M-Vave SMK-37 Elite
+# DrySynth37 (v1.0.1) — Unified Dry Synth Keyboard Firmware for M-Vave SMK-37 Elite
 
-**DrySynth37** turns the **M-Vave SMK-37 Elite** into a dedicated, pure **dry synth keyboard** with **445 curated, deduplicated factory sounds + 32 User Flash slots**, organized in a **deterministic General MIDI (GM) category order**.
+**DrySynth37 v1.0.1** turns the **M-Vave SMK-37 Elite** into a dedicated, pure **dry synth keyboard** with **445 curated, deduplicated factory sounds + 32 User Flash slots**, organized in a **deterministic General MIDI (GM) category order** (displays `DrySynth37 v1.0.1` on the startup splash screen).
 
 It merges the synth engines and sound libraries from four open-source repositories—[`Jr-106`](https://github.com/fabiolopesmusic/Jr-106), [`organvave`](https://github.com/ruppert/organvave), [`winampFM`](https://github.com/hericdk/winampFM), and [`smk37_open`](https://github.com/m-vave/smk37_open)—while stripping out all sequencer/looper features and all audio effects (no delay, reverb, chorus, or master FX) for pure dry sound, maximum preset capacity, and instant live playability.
 
@@ -78,17 +78,17 @@ It merges the synth engines and sound libraries from four open-source repositori
 >    *(Factory key/pad/wheel calibration at `0xC1224` is unique to your unit and cannot be re-downloaded.)*
 > 3. Always verify the package matches your model (**never** flash an FM-1 or Pro package onto an Elite):
 >    ```sh
->    python -I smk37_skill/scripts/fwsc_check.py dist/drysynth-smk37-elite.fwsc --expect-model "SMK-37 Elite"
+>    python -I smk37_skill/scripts/fwsc_check.py devops/dist/drysynth-smk37-elite.fwsc --expect-model "SMK-37 Elite"
 >    ```
 
 ### Installing `drysynth-smk37-elite.fwsc`
 1. Connect your **SMK-37 Elite** to your PC via USB-C and power it on.
 2. **Option A — Web Installer (Chrome or Edge):**
    - *(Windows tip: enable `chrome://flags/#use-winrt-midi-api` first to prevent the browser from hanging at "switching to update mode".)*
-   - Open the SMK-37 Web Installer at `https://genkigenki.github.io/smk37/`, click **Connect**, drop/select `dist/drysynth-smk37-elite.fwsc`, and click **Install**.
+   - Open the SMK-37 Web Installer at `https://genkigenki.github.io/smk37/`, click **Connect**, drop/select `devops/dist/drysynth-smk37-elite.fwsc`, and click **Install**.
    - If Chrome/Edge gets stuck at *"switching to update mode"*, close all Chrome/Edge processes in Task Manager, reopen, click **Connect**, and click **Install** again.
 3. **Option B — M-Flasher or CLI (`fm1_install.py`):**
-   - Flash `dist/drysynth-smk37-elite.fwsc` using [M-Flasher](https://github.com/jvitkauskas/m-flasher) or `python tools/fm1_install.py dist/drysynth-smk37-elite.fwsc` (requires `pip install mido python-rtmidi`).
+   - Flash `devops/dist/drysynth-smk37-elite.fwsc` using [M-Flasher](https://github.com/jvitkauskas/m-flasher) or `python tools/fm1_install.py devops/dist/drysynth-smk37-elite.fwsc` (requires `pip install mido python-rtmidi`).
 
 ### Recovery & Returning to Stock Firmware
 - **Enter Update / UBOOT Mode manually:** Hold **`OCTAVE-` + `OCTAVE+` for 5 seconds** (or hold **`OCTAVE-`** while powering on for recovery updater mode).
@@ -96,11 +96,22 @@ It merges the synth engines and sound libraries from four open-source repositori
 
 ---
 
+## Building from Source (Windows + WSL2)
+
+Run the included DevOps build script to compile, verify (`fwsc_check.py`), and copy `drysynth-smk37-elite.fwsc` + `SHA256SUMS` into `devops\dist\`:
+
+```bat
+devops\build_fwsc.bat
+```
+
+---
+
 ## Project Structure
 
+- `devops/` — [`build_fwsc.bat`](devops/build_fwsc.bat) automated WSL2 build & verification script.
 - `documents/` — [Implementation Plan](documents/implementation_plan.md), [Interactive HTML Screen Mockup](documents/screen_mockup.html), [5-Screen Overview](documents/screens_overview.png), [GM Sound Table](documents/sound_table_gm.md), and [Firmware Plan](documents/firmware-plan.yaml).
 - `smk37_skill/` — Model-agnostic agent skill ([`SKILL.md`](smk37_skill/SKILL.md)), toolchain/verification scripts, and [DrySynth37 Architecture Reference](smk37_skill/references/drysynth37-architecture.md).
-- `dist/` *(gitignored)* — Built `.fwsc` firmware packages and `SHA256SUMS`.
+- `devops/dist/` *(gitignored)* — Built `.fwsc` firmware packages and `SHA256SUMS`.
 
 ---
 

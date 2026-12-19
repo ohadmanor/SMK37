@@ -124,7 +124,7 @@
 </head>
 <body>
 
-<h1>SMK-37 Elite — DrySynth37 Screen Mockup (240×240 LCD)</h1>
+<h1>SMK-37 Elite — DrySynth37 v1.0.1 Screen Mockup (240×240 LCD)</h1>
 <div class="sub">Click any hardware button below to highlight which screen it opens. Tell me for each screen what you want stretched, moved, or changed!</div>
 
 <div class="sim-bar">
@@ -149,20 +149,18 @@
     <div class="bezel">
       <div class="lcd">
         <div class="top-bar">
-          <span style="color:var(--accent)" id="s1-cat-top">PIANO</span>
-          <span class="vol-txt">K1 VOL 80%</span>
-          <span class="badge-dry">DRY</span>
+          <span style="color:var(--accent);font-size:20px" id="s1-cat-top">PIANO</span>
+          <span class="vol-txt" style="font-size:20px">Vol: 80%</span>
         </div>
         <div class="s1-body">
           <div class="s1-top">
-            <span class="s1-num" id="s1-num">#003</span>
-            <span class="s1-cat-big" id="s1-cat-big">PIANO</span>
+            <span class="s1-num" style="font-size:24px;font-weight:400" id="s1-num">003</span>
           </div>
           <div class="s1-name" id="s1-name">PIANO</div>
-          <div class="s1-sub">K7: CATEGORY &nbsp;|&nbsp; K8 / &lt;&gt;: SOUND</div>
-          <div style="background:#141b28;border:1px solid #2e3b54;border-left:4px solid var(--coral);border-radius:4px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:11px;color:var(--coral);font-weight:800;" id="s1-pad-mode">PADS PLAY</span>
-            <span style="font-size:14px;color:#fff;font-weight:800;" id="s1-pad-sound">#442 DEEP KIT</span>
+          <div style="font-size:20px;color:#82e1c3;font-weight:700;" id="s1-src">SAMPLE</div>
+          <div style="background:#141b28;border:1px solid #2e3b54;border-left:5px solid var(--coral);border-radius:4px;padding:12px 10px;display:flex;align-items:baseline;gap:8px;">
+            <span style="font-size:24px;color:var(--gold);font-weight:400;">442</span>
+            <span style="font-size:22px;color:#fff;font-weight:800;" id="s1-pad-sound">DEEP KIT</span>
           </div>
         </div>
       </div>
@@ -184,7 +182,7 @@
     <div class="bezel">
       <div class="lcd">
         <div class="top-bar" style="border-color:var(--purple)">
-          <span style="color:var(--purple)">CATEGORIES (15)</span>
+          <span style="color:var(--purple)">CATEGORIES</span>
           <span class="vol-txt">PATCH: PLAY</span>
         </div>
         <div class="s2-list">
@@ -302,13 +300,13 @@
 
 <script>
   const demoSounds = [
-    { num: "#003", cat: "PIANO", name: "PIANO" },
-    { num: "#016", cat: "PIANO", name: "E PIANO I" },
-    { num: "#062", cat: "ORGAN", name: "JAZZ B3" },
-    { num: "#074", cat: "ORGAN", name: "ROCK ORGAN" },
-    { num: "#190", cat: "BASS", name: "SYN BASS 1" },
-    { num: "#431", cat: "PERC/DRUMS", name: "DRUM KIT" },
-    { num: "#442", cat: "SFX", name: "SCRCH" }
+    { num: "003", cat: "PIANO", name: "PIANO", src: "SAMPLE" },
+    { num: "016", cat: "PIANO", name: "E PIANO I", src: "Jr-106" },
+    { num: "062", cat: "ORGAN", name: "JAZZ B3", src: "Organvave" },
+    { num: "074", cat: "ORGAN", name: "ROCK ORGAN", src: "Organvave" },
+    { num: "190", cat: "BASS", name: "SYN BASS 1", src: "DX7" },
+    { num: "431", cat: "PERC/DRUMS", name: "DRUM KIT", src: "winampFM" },
+    { num: "442", cat: "SFX", name: "SCRCH", src: "SAMPLE" }
   ];
   let idx = 0;
 
@@ -324,8 +322,8 @@
     const s = demoSounds[idx];
     document.getElementById('s1-num').textContent = s.num;
     document.getElementById('s1-cat-top').textContent = s.cat;
-    document.getElementById('s1-cat-big').textContent = s.cat;
     document.getElementById('s1-name').textContent = s.name;
+    document.getElementById('s1-src').textContent = s.src;
     document.getElementById('s4-name').textContent = s.num + ' ' + s.name;
     document.getElementById('s5-name').textContent = s.name;
   }
